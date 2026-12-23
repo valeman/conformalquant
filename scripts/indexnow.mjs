@@ -11,6 +11,8 @@ const DEFAULT_URLS = [
   'https://conformalquant.com/guides/what-is-conformal-prediction',
   'https://conformalquant.com/guides/conformal-prediction-in-finance',
   'https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control',
+  'https://conformalquant.com/guides/conformal-volatility-vix-forecasting',
+  'https://conformalquant.com/guides/lean4-formal-verification-quant-model-risk',
   'https://conformalquant.com/research',
   'https://conformalquant.com/lean4-proofs',
   'https://conformalquant.com/mcp-and-sdk',

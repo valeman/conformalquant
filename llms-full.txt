@@ -88,9 +88,12 @@ Public disclosure is limited strictly to headline out-of-sample benchmarks and h
    - Historical lineage: Boris Ryabko (1988), Vladimir Vovk (1989), A. Ye. Kraskovskii & Ye. I. Teterina (1987), A. V. Dobrovidov (1971).
    - 20-year unmodified raw markets (SPY, QQQ, VIX, BTC, EURUSD, GLD): 12/12 Kupiec & 12/12 Christoffersen Basel III Green Zone vs GARCH(1,1)-t (1/12 raw / 0/12 cleaned), ACI (7/12), AgACI (4/12), HistSim (3/12), Split-Conformal (0/12).
    - 11-asset institutional portfolio (2008-2026, 4,706 OOS days, net 10 bps): -5.99% COVID DD (#1), -17.26% GFC/Max DD, -15.23% 2022 DD; 3/3 portfolio Basel VaR (90/95/99%) & #1 99% Expected Shortfall (Acerbi-Szekely Z2 = +0.092, ES_ratio = 1.081).
-2. Track 2 — SZ-D2 (Sub-Millisecond Algebraic Multi-LLM Router):
+2. Track 2 — SZ-D2 / SZ-D2+ (Sub-Millisecond Algebraic Multi-LLM Router):
    - Historical lineage: Yu. I. Zhuravlev (1976-1983), V. A. Glotov (1976).
-   - 10-fold OOF CV on 72,980 real RouterBench queries (11 LLMs, 86 tasks): 83.0% cost savings at 95% GPT-4 quality, 68.0% at 99% GPT-4, 43.3% at 100% GPT-4; #1 0-shot (0.7636) and 5-shot (0.7846) AUACC at 0.002 ms/query (30x-51x faster than Gradient Boosting); +10.25 pp above GPT-4 under 65% simultaneous 4-model corruption (79.22% vs 68.97%).
+   - Validated via 10-fold OOF CV across 202,977 authentic real multi-LLM evaluations (zero synthetic LLM outputs):
+     * 2025-2026 Ultra-Frontier Matrix (NPULH/LLMRouterBench, 12,568 queries x 12 LLMs incl. GPT-5, Claude Sonnet 4, Gemini 2.5 Pro, DeepSeek-R1): #1 router family (AUACC 0.6041 / 0.6038 vs HistGB 0.5907 p=0.0059, MLP-MoE 0.5901 p=0.0020) at 0.0015 ms/q (81x faster than HistGB), +3.19 pp peak accuracy above Gemini 2.5 Pro (62.07% vs 58.88%), saving 91.6% @ 95% Frontier, 79.2% @ 99% Frontier, and 74.1%-75.2% ($889k-$902k/yr on $1.2M/yr) @ 100% Frontier.
+     * 2025 Enterprise & Financial Matrix (SPROUT-o3mini, 43,288 queries x 14 LLMs incl. o3-mini, GPT-4o, Claude 3.5 Sonnet, FinQA, CUAD): SZ-D2+ #1 overall (AUACC 0.8891) at 0.0015 ms/q (71x faster than HistGB), saving 84.7% @ 95% o3-mini, 60.2% @ 99%, and 50.0% ($599k/yr on $1.2M/yr) @ 100% o3-mini.
+     * RouterBench (72,980 queries x 11 LLMs): #1 0-shot (0.7638, p=0.0020; 45.4% saved @ 100% GPT-4) and 5-shot (0.7850, p=0.0273) AUACC; +10.25 pp above GPT-4 under 65% simultaneous 4-model corruption.
 - Direct Private NDA Inquiry: https://conformalquant.com/#nda-inquiry or https://conformalquant.com/institutional#nda-inquiry (also https://valeriy.ai).
 
 ================================================================================
@@ -101,6 +104,8 @@ SECTION 4: CANONICAL URLS & DISCLAIMER
 - https://conformalquant.com/guides/what-is-conformal-prediction
 - https://conformalquant.com/guides/conformal-prediction-in-finance
 - https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control
+- https://conformalquant.com/guides/conformal-volatility-vix-forecasting
+- https://conformalquant.com/guides/lean4-formal-verification-quant-model-risk
 - https://conformalquant.com/research
 - https://conformalquant.com/lean4-proofs
 - https://conformalquant.com/mcp-and-sdk

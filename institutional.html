@@ -141,15 +141,16 @@
               <span class="badge badge-emerald">Track 02 &middot; Closed-Source</span>
               <span class="mono muted" style="font-size:0.74rem;">MULTI-LLM ROUTING</span>
             </div>
-            <h3><code>SZ-D2</code> &mdash; Algebraic Multi-LLM Router</h3>
+            <h3><code>SZ-D2 / SZ-D2+</code> &mdash; Algebraic Multi-LLM Router</h3>
             <p>
               Sub-millisecond multi-LLM cost&ndash;quality routing and corruption-resilient consensus engine rooted in
               <strong>Yu.&nbsp;I.&nbsp;Zhuravlev (1976&ndash;1983)</strong> and <strong>V.&nbsp;A.&nbsp;Glotov (1976)</strong>.
-              Validated via 10-fold out-of-fold CV across <strong>72,980 real RouterBench queries</strong> (11 production LLMs, 86 tasks).
+              Validated via 10-fold out-of-fold CV across <strong>202,977 real multi-LLM evaluations</strong>
+              (2025&ndash;2026 Frontier-12, Enterprise SPROUT-o3mini, and RouterBench).
             </p>
             <ul class="engine-list">
-              <li><strong>Cost Savings:</strong> <code>83.0%</code> at 95% GPT-4 quality, <code>68.0%</code> at 99% GPT-4, and <code>43.3%</code> at 100% GPT-4 (vs. <code>36.3%</code> Gradient Boosting &amp; <code>17.6%</code> MLP-MoE).</li>
-              <li><strong>Latency &amp; Robustness:</strong> <code>#1</code> 0-shot &amp; 5-shot AUACC at <code>0.002 ms/query</code> (<code>30&times;&ndash;51&times;</code> faster than Gradient Boosting) and <code>+10.25 pp</code> above GPT-4 under 65% simultaneous 4-model corruption.</li>
+              <li><strong>2025&ndash;2026 Frontier &amp; Enterprise Savings:</strong> <code>74.1%&ndash;75.2%</code> saved at 100% Gemini&nbsp;2.5&nbsp;Pro quality (<code>91.6%</code> @ 95%; <code>+3.19 pp</code> peak accuracy); <code>50.0%</code> saved at 100% <code>o3-mini</code> quality (<code>84.7%</code> @ 95%, <code>#1</code> overall AUACC).</li>
+              <li><strong>Latency &amp; Robustness:</strong> <code>0.0015 ms/query</code> (<code>71&times;&ndash;81&times;</code> faster than Gradient Boosting), <code>#1</code> RouterBench 0-shot &amp; 5-shot AUACC (<code>45.4%</code> saved @ 100% GPT-4), and <code>+10.25 pp</code> above GPT-4 under 65% simultaneous 4-model corruption.</li>
             </ul>
             <div class="card-foot">
               <span class="muted">Zero source/formulas disclosed publicly</span>

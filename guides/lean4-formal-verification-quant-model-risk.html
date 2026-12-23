@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Lean 4 Formal Verification in Quant Risk — ConformalQuant</title>
+  <meta name="description" content="How machine-checked Lean 4.35.0 proofs, the Five-Rung Claim Ladder, and SHA-256 audit digests strengthen quantitative model risk (SR 11-7 / SS1/23)." />
+  <meta name="author" content="Valery Manokhin, PhD, MBA, CQF" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://conformalquant.com/guides/lean4-formal-verification-quant-model-risk" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="ConformalQuant RSS" href="/rss.xml" />
+  <link rel="alternate" type="text/plain" title="LLMs Index" href="/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs Full Index" href="/llms-full.txt" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ConformalQuant" />
+  <meta property="og:title" content="Lean 4 Formal Verification for Quantitative Finance &amp; Model Risk (SR 11-7 / SS1/23)" />
+  <meta property="og:description" content="Replacing hand-waved risk bounds with kernel-verified Lean 4.35.0 theorems (10/10, zero sorry), deterministic audit digests, and Five-Rung Claim Ladder governance." />
+  <meta property="og:url" content="https://conformalquant.com/guides/lean4-formal-verification-quant-model-risk" />
+  <meta property="og:image" content="https://conformalquant.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lean 4 Formal Verification in Quant Risk — ConformalQuant" />
+  <meta name="twitter:description" content="How Lean 4.35.0 machine-checked proofs, zero sorry placeholders, and deterministic SHA-256 audit digests upgrade institutional model risk governance." />
+  <meta name="twitter:image" content="https://conformalquant.com/og-image.png" />
+  <meta name="twitter:creator" content="@predict_addict" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "headline": "Lean 4 Formal Verification for Quantitative Finance & Model Risk Governance (SR 11-7 / SS1/23)",
+        "description": "Institutional framework for pairing machine-checked Lean 4.35.0 proofs (zero sorry) with the Five-Rung Claim Ladder and deterministic SHA-256 audit digests in quantitative model validation.",
+        "mainEntityOfPage": "https://conformalquant.com/guides/lean4-formal-verification-quant-model-risk",
+        "url": "https://conformalquant.com/guides/lean4-formal-verification-quant-model-risk",
+        "datePublished": "2026-12-23",
+        "dateModified": "2026-12-23",
+        "image": "https://conformalquant.com/og-image.png",
+        "author": {
+          "@type": "Person",
+          "@id": "https://valeriy.ai/#person",
+          "name": "Valery Manokhin",
+          "honorificSuffix": "PhD, MBA, CQF",
+          "url": "https://valeriy.ai/",
+          "sameAs": [
+            "https://orcid.org/0000-0003-4040-554X",
+            "https://scholar.google.com/citations?user=e_AaIGYAAAAJ",
+            "https://www.linkedin.com/in/vmanokhin/",
+            "https://x.com/predict_addict",
+            "https://github.com/valeman",
+            "https://valeman.substack.com/"
+          ]
+        },
+        "publisher": {
+          "@type": "Organization",
+          "@id": "https://conformalquant.com/#organization",
+          "name": "ConformalQuant",
+          "url": "https://conformalquant.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://conformalquant.com/og-image.png"
+          }
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "ConformalQuant", "item": "https://conformalquant.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Guides", "item": "https://conformalquant.com/guides" },
+          { "@type": "ListItem", "position": 3, "name": "Lean 4 Formal Verification in Quant Risk", "item": "https://conformalquant.com/guides/lean4-formal-verification-quant-model-risk" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What does Lean 4.35.0 kernel verification guarantee in quantitative finance?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Lean 4 kernel verification mathematically checks every logical inference step of a theorem down to foundational axioms (propext, Quot.sound) with zero sorry placeholders, eliminating hidden algebraic bugs, sign errors, and edge-case omissions in risk and covariance inequalities."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a Lean 4 proof replace out-of-sample market backtesting?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Under the Five-Rung Claim Ladder, a Lean 4 proof certifies Rung 1 (mathematical validity under explicit assumptions). Empirical coverage (Rungs 2-3), proper scoring rules (Rung 4), and net-of-cost decision utility (Rung 5) must still be verified out-of-sample."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <meta name="ahrefs-site-verification" content="7eb9af75ea503a4db1e8cb433bdc1a4f3760916dea0523bc4fc92935d3dbe135" />
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="g55FFtB5tXa0H6+WuxRuPA" async></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">CQ</span>
+        <span>
+          <span class="brand-name">ConformalQuant</span>
+          <span class="brand-sub">Verified Quant Research</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/guides" class="active">Guides</a>
+        <a href="/research">Research</a>
+        <a href="/lean4-proofs">Lean 4 Proofs</a>
+        <a href="/mcp-and-sdk">MCP &amp; SDK</a>
+        <a href="/institutional">Institutional</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle">DARK</button>
+        <a href="/assets/institutional_brief_rotfeld_ermoliev.pdf" class="btn btn-primary btn-sm" target="_blank" rel="noopener">1-Page Brief (PDF)</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <article>
+      <section class="page-banner">
+        <div class="container article-container">
+          <div class="breadcrumbs"><a href="/">ConformalQuant</a> &nbsp;/&nbsp; <a href="/guides">Guides</a> &nbsp;/&nbsp; Lean 4 Formal Verification in Quant Risk</div>
+          <span class="eyebrow">Model Risk Governance &middot; SR 11-7 / SS1/23</span>
+          <h1>Lean 4 Formal Verification for Quantitative Finance &amp; Model Risk Governance</h1>
+          <p class="lead">
+            Why traditional paper proofs and informal spreadsheets leave subtle risk-bound defects undetected, how
+            kernel-verified Lean&nbsp;4.35.0 proofs certify core spectral and DRO inequalities with zero
+            <code>sorry</code> placeholders, and how deterministic SHA-256 provenance fits SR&nbsp;11-7 / SS1/23 validation.
+          </p>
+          <div class="article-meta">
+            <span>By <a href="https://valeriy.ai/" target="_blank" rel="noopener">Valery Manokhin, PhD, MBA, CQF</a></span>
+            <span>&middot;</span>
+            <span>Published Dec 23, 2026</span>
+            <span>&middot;</span>
+            <span>8 min read</span>
+            <span>&middot;</span>
+            <span>10/10 Lean 4.35.0 Theorems</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="container article-container prose">
+          <h2>1. The Model Validation Gap in Modern Quantitative Finance</h2>
+          <p>
+            Regulatory frameworks such as the Federal Reserve's <strong>SR&nbsp;11-7</strong> and the Bank of England's
+            <strong>PRA SS1/23</strong> require independent model validation to verify three distinct layers:
+            <em>conceptual soundness</em> (mathematical theory), <em>implementation correctness</em> (numerical code),
+            and <em>ongoing outcomes analysis</em> (out-of-sample monitoring).
+          </p>
+          <p>
+            In practice, conceptual soundness is still checked manually from PDF derivations—where off-by-one finite-sample
+            order statistics (<code>ceil((n+1)(1-&alpha;))</code> vs. empirical quantiles), violated convexity
+            assumptions, or unstated boundary conditions routinely survive peer review and slip into production risk engines.
+          </p>
+
+          <h2>2. What Lean 4.35.0 Kernel Verification Actually Proves</h2>
+          <p>
+            <strong>Lean&nbsp;4</strong> is an interactive theorem prover whose tiny trusted kernel verifies every step
+            of a mathematical derivation down to foundational axioms (<code>[propext, Quot.sound]</code>). On
+            ConformalQuant, <strong>10 out of 10 core theorems</strong> across two foundational research pillars are
+            compiled and machine-checked in <strong>Lean&nbsp;4.35.0</strong> with <strong>zero <code>sorry</code>
+            placeholders</strong>:
+          </p>
+          <ul>
+            <li><strong>S. Yu. Rotfeld (Leningrad, 1967) — 5/5 Theorems Verified:</strong> Non-convex spectral subadditivity inequalities governing high-dimensional portfolio covariance shrinkage and multi-adapter LoRA perturbation certificates (0 / 2,000 empirical violations; 1.69&times;–4.77&times; tighter than Ky Fan / nuclear norm bounds).</li>
+            <li><strong>Yu. M. Ermoliev &amp; A. A. Gaivoronski (Kiev / IIASA, 1984) — 5/5 Theorems Verified:</strong> Measure-space dual DRO and finite-sample monotone CVaR risk bounds governing Basel&nbsp;III FRTB 97.5% Expected Shortfall control across 415 rolling quarters (1992–2026).</li>
+          </ul>
+          <p>
+            Inspect every theorem signature and verification axiom audit on the
+            <a href="/lean4-proofs">Lean 4.35.0 Formal Proof Registry</a>.
+          </p>
+
+          <h2>3. Separating Formal Proof From Empirical Alpha (Five-Rung Claim Ladder)</h2>
+          <p>
+            Formal verification is a discipline of <em>honesty</em>, not a marketing shortcut. A Lean&nbsp;4 proof
+            certifies <strong>Rung&nbsp;1</strong> (that an inequality holds under explicit hypotheses), never that a
+            strategy generates future trading alpha. ConformalQuant pairs kernel verification with deterministic
+            runtime provenance:
+          </p>
+          <ul>
+            <li><strong>Deterministic Execution &amp; SHA-256 Digests:</strong> Every call through the read-only <a href="/mcp-and-sdk">Quant MCP &amp; Python SDK</a> emits deterministic input/output SHA-256 audit hashes linked to the exact verified Lean&nbsp;4 theorem identifiers.</li>
+            <li><strong>Audit-Ready Separation:</strong> Validation committees can audit Rung&nbsp;1 (Lean&nbsp;4 theorem), Rungs&nbsp;2–3 (unconditional and crisis-regime coverage), Rung&nbsp;4 (strictly proper scoring rules), and Rung&nbsp;5 (net-of-cost desk utility) independently.</li>
+          </ul>
+
+          <h2>4. Further Reading</h2>
+          <ul>
+            <li><strong>Proof Registry &amp; Tooling:</strong> <a href="/lean4-proofs">Lean 4.35.0 Formal Proof Registry</a> &middot; <a href="/mcp-and-sdk">Deterministic Quant MCP &amp; SDK</a></li>
+            <li><strong>Related Guides:</strong> <a href="/guides/frtb-expected-shortfall-conformal-risk-control">FRTB Expected Shortfall &amp; Conformal Risk Control</a> &middot; <a href="/guides/conformal-prediction-in-finance">Conformal Prediction in Finance</a> &middot; <a href="/guides/conformal-volatility-vix-forecasting">Conformal Volatility &amp; VIX Forecasting</a></li>
+            <li><strong>Monograph:</strong> <a href="https://valeriy.ai/books/conformal-prediction-for-finance/" target="_blank" rel="noopener"><em>Conformal Prediction for Finance</em></a> (Chapter 10: Governance &amp; Regulated Deployment)</li>
+          </ul>
+          <p class="muted" style="font-size:0.86rem;">
+            <em>Research disclaimer:</em> Formal proofs and validation frameworks presented on conformalquant.com are
+            quantitative research for educational and institutional review, not legal, regulatory, or investment advice.
+          </p>
+
+          <div class="subscribe-card" style="margin-top:32px;">
+            <div>
+              <span class="eyebrow" style="margin-bottom:8px;">Verified Email Registration</span>
+              <h3 style="margin-bottom:6px;">Register for Lean&nbsp;4 Proof &amp; Quant Research Briefings</h3>
+              <p class="muted" style="margin:0;font-size:0.9rem;">
+                Occasional notices when new machine-checked Lean&nbsp;4 proofs or research tear-sheets publish. Confirmed via 6-digit email verification code.
+              </p>
+            </div>
+            <form class="subscribe-form" data-subscribe-form data-source="guide_lean4_mrm" novalidate>
+              <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+              <input type="email" name="email" required placeholder="work@institution.com" aria-label="Email address" />
+              <select name="role" aria-label="Role or Desk">
+                <option value="">Role / Desk (optional)</option>
+                <option value="Market Risk / FRTB / Model Validation">Market Risk / FRTB / Model Validation</option>
+                <option value="Portfolio Manager / Quant Research">Portfolio Manager / Quant Research</option>
+                <option value="Academic / Graduate Researcher">Academic / Graduate Researcher</option>
+              </select>
+              <button type="submit" class="btn btn-primary">Send Verification Code</button>
+              <p class="subscribe-msg" aria-live="polite"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>Copyright &copy; 2026 Valery Manokhin. All rights reserved. &middot; <a href="/">conformalquant.com</a> &middot; <a href="/guides">Guides</a> &middot; <a href="/privacy">Privacy</a></span>
+        <span>Quantitative research only; not personalized investment advice.</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/app.js" defer></script>
+  <script src="/assets/analytics.js" defer></script>
+</body>
+</html>

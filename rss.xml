@@ -6,8 +6,22 @@
     <description>Distribution-free conformal risk control, non-convex spectral portfolio geometry (Rotfeld 1967), measure-space dual DRO (Ermoliev 1984), Lean 4.35.0 proofs, and empirical quantitative finance research by Valery Manokhin, PhD, MBA, CQF.</description>
     <language>en-us</language>
     <copyright>Copyright 2026 Valery Manokhin. All rights reserved.</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 13:05:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 17:40:00 GMT</lastBuildDate>
     <atom:link href="https://conformalquant.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Conformal Volatility &amp; VIX Forecasting: The Decile-10 Tree Extrapolation Cliff</title>
+      <link>https://conformalquant.com/guides/conformal-volatility-vix-forecasting</link>
+      <guid>https://conformalquant.com/guides/conformal-volatility-vix-forecasting</guid>
+      <pubDate>Wed, 23 Dec 2026 17:40:00 GMT</pubDate>
+      <description>Why level-space gradient boosted trees fail during March 2020 VIX spikes, how log-difference Duan smearing cuts tree MSE by -83.9%, and how closed-form ConformalHAR-X achieves #1 daily (4.4684) and weekly (17.3368) VIX MSE.</description>
+    </item>
+    <item>
+      <title>Lean 4 Formal Verification for Quantitative Finance &amp; Model Risk (SR 11-7 / SS1/23)</title>
+      <link>https://conformalquant.com/guides/lean4-formal-verification-quant-model-risk</link>
+      <guid>https://conformalquant.com/guides/lean4-formal-verification-quant-model-risk</guid>
+      <pubDate>Wed, 23 Dec 2026 17:40:00 GMT</pubDate>
+      <description>How kernel-verified Lean 4.35.0 proofs (10/10 theorems, zero sorry), the Five-Rung Claim Ladder, and deterministic SHA-256 audit digests upgrade institutional model risk governance.</description>
+    </item>
     <item>
       <title>FRTB Expected Shortfall (97.5% CVaR) &amp; Distribution-Free Conformal Risk Control</title>
       <link>https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control</link>

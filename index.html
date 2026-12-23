@@ -769,31 +769,33 @@
               <span class="badge badge-emerald">Track 02 &middot; Closed-Source</span>
               <span class="mono muted" style="font-size:0.74rem;">ENTERPRISE LLM ROUTING</span>
             </div>
-            <h3><code>SZ-D2</code> &mdash; Sub-Millisecond Algebraic Multi-LLM Router</h3>
+            <h3><code>SZ-D2 / SZ-D2+</code> &mdash; Sub-Millisecond Algebraic Multi-LLM Router</h3>
             <p>
               Ultra-low-latency multi-model routing and adversarial hallucination-suppression engine grounded in
               Academician <strong>Yu.&nbsp;I.&nbsp;Zhuravlev&rsquo;s</strong> algebraic recognition school (1976&ndash;1983)
-              and <strong>V.&nbsp;A.&nbsp;Glotov&rsquo;s</strong> committee decision theory (1976). Evaluated via strict
-              10-fold out-of-fold CV on <strong>72,980 real RouterBench queries</strong> across 11 production LLMs and 86 tasks.
+              and <strong>V.&nbsp;A.&nbsp;Glotov&rsquo;s</strong> committee decision theory (1976). Validated via strict
+              10-fold out-of-fold CV across <strong>202,977 authentic real multi-LLM evaluations</strong> spanning
+              RouterBench (72,980), 2025&ndash;2026 Ultra-Frontier (12,568: GPT-5, Claude Sonnet 4, Gemini 2.5 Pro, DeepSeek-R1),
+              and Enterprise/Financial (43,288: o3-mini, GPT-4o, FinQA, CUAD).
             </p>
             <div class="engine-metrics">
               <div class="engine-metric">
-                <strong>43%&ndash;83%</strong>
-                <span>API cost saved at 100% (<code>43.3%</code>), 99% (<code>68.0%</code>), and 95% (<code>83.0%</code>) GPT-4 quality</span>
+                <strong>74%&ndash;92%</strong>
+                <span>2025&ndash;2026 Frontier spend saved (<code>74.1%&ndash;75.2%</code> @ 100% Gemini&nbsp;2.5&nbsp;Pro; <code>91.6%</code> @ 95%)</span>
               </div>
               <div class="engine-metric">
-                <strong>0.002 ms</strong>
-                <span>Per-query routing latency (<code>30&times;&ndash;51&times;</code> faster than Gradient Boosting)</span>
+                <strong>0.0015 ms</strong>
+                <span>Per-query routing latency (<code>71&times;&ndash;81&times;</code> faster than Gradient Boosting)</span>
               </div>
               <div class="engine-metric">
-                <strong>+10.25 pp</strong>
-                <span>Above GPT-4 under 65% simultaneous 4-model corruption (<code>79.22%</code> vs. <code>68.97%</code>)</span>
+                <strong>+3.19 pp</strong>
+                <span>Peak accuracy above single-best frontier (<code>62.07%</code> vs. <code>58.88%</code>); <code>+10.25 pp</code> under 65% corruption</span>
               </div>
             </div>
             <ul class="engine-list">
-              <li><strong>Pre-Execution Single-LLM Routing (#1 Overall AUACC):</strong> Wins both 0-shot (<code>0.7636</code> vs. Gradient Boosting <code>0.7608</code>, <code>p = 0.0039</code>; MLP-MoE <code>0.7554</code>, <code>p = 0.0020</code>) and 5-shot (<code>0.7846</code> vs. <code>0.7827</code>, <code>p = 0.0488</code>).</li>
-              <li><strong>100% Frontier Quality Parity:</strong> Cuts inference spend by <code>43.3%</code> at full GPT-4 accuracy (vs. <code>36.3%</code> Gradient Boosting, <code>33.0%</code> Logistic, and <code>17.6%</code> MLP-MoE) with zero synthetic LLM outputs and zero test-time cost leakage.</li>
-              <li><strong>Adversarial Corruption Resilience:</strong> Under 65% localized corruption across GPT-4, Claude-v2, Yi-34B, and GPT-3.5, maintains <code>79.22%</code> accuracy vs. <code>68.97%</code> GPT-4 and <code>61.77%</code> Uniform Majority Vote (<code>+17.45 pp</code>).</li>
+              <li><strong>2025&ndash;2026 Ultra-Frontier Matrix (<code>12,568</code> queries, 12 frontier LLMs):</strong> <code>#1</code> router family (<code>AUACC 0.6041 / 0.6038</code> vs. HistGB <code>0.5907</code>, <code>p = 0.0059</code>; MLP-MoE <code>0.5901</code>, <code>p = 0.0020</code>), saving <strong>$889k&ndash;$902k/yr</strong> on a $1.2M/yr API bill at 100% frontier quality.</li>
+              <li><strong>Enterprise &amp; Financial Matrix (<code>43,288</code> SPROUT queries, 14 LLMs):</strong> <code>SZ-D2+</code> is <code>#1</code> overall (<code>AUACC 0.8891</code>), saving <code>50.0%</code> (<code>$599k/yr</code> on $1.2M/yr) at 100% <code>o3-mini</code> accuracy and <code>84.7%</code> at 95% accuracy at <code>71&times;</code> lower latency.</li>
+              <li><strong>RouterBench &amp; Adversarial Resilience (<code>72,980</code> queries):</strong> <code>#1</code> 0-shot (<code>0.7638</code>, <code>p = 0.0020</code>; <code>45.4%</code> saved @ 100% GPT-4) and 5-shot (<code>0.7850</code>, <code>p = 0.0273</code>); <code>+10.25 pp</code> above GPT-4 under 65% simultaneous 4-model corruption.</li>
             </ul>
             <div class="card-foot">
               <span class="muted">Blind on-premise LLM log benchmark under mutual NDA</span>
@@ -966,6 +968,8 @@
             <li><a href="/">Overview &amp; Benchmarks</a></li>
             <li><a href="/guides">Technical Guides</a></li>
             <li><a href="/guides/frtb-expected-shortfall-conformal-risk-control">FRTB Expected Shortfall Guide</a></li>
+            <li><a href="/guides/conformal-volatility-vix-forecasting">Conformal Volatility &amp; VIX Guide</a></li>
+            <li><a href="/guides/lean4-formal-verification-quant-model-risk">Lean 4 Quant Model Risk Guide</a></li>
             <li><a href="/research">Research Vault</a></li>
             <li><a href="/lean4-proofs">Lean 4.35.0 Proofs</a></li>
             <li><a href="/mcp-and-sdk">Quant MCP &amp; SDK</a></li>
