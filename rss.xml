@@ -6,8 +6,15 @@
     <description>Distribution-free conformal risk control, non-convex spectral portfolio geometry (Rotfeld 1967), measure-space dual DRO (Ermoliev 1984), Lean 4.35.0 proofs, and empirical quantitative finance research by Valery Manokhin, PhD, MBA, CQF.</description>
     <language>en-us</language>
     <copyright>Copyright 2026 Valery Manokhin. All rights reserved.</copyright>
-    <lastBuildDate>Wed, 23 Dec 2026 12:30:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 13:05:00 GMT</lastBuildDate>
     <atom:link href="https://conformalquant.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>FRTB Expected Shortfall (97.5% CVaR) &amp; Distribution-Free Conformal Risk Control</title>
+      <link>https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control</link>
+      <guid>https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control</guid>
+      <pubDate>Wed, 23 Dec 2026 13:05:00 GMT</pubDate>
+      <description>Institutional guide to Basel III FRTB 97.5% Expected Shortfall using Ermoliev-Gaivoronski (1984) measure-space dual DRO and conformal risk control across 415 quarters (1992-2026), kernel-verified in Lean 4.35.0.</description>
+    </item>
     <item>
       <title>Conformal Prediction in Finance: What It Guarantees, What It Doesn't, and What Actually Works</title>
       <link>https://conformalquant.com/guides/conformal-prediction-in-finance</link>

@@ -34,6 +34,10 @@ Every result separates mathematical guarantee (G1-G5 taxonomy), empirical calibr
 
 ## Pages
 - https://conformalquant.com/ — Overview & Interactive Verified Performance Matrix
+- https://conformalquant.com/guides — Technical Primers & Quantitative Finance Field Guides
+- https://conformalquant.com/guides/what-is-conformal-prediction — What Is Conformal Prediction? Finite-Sample Guarantees, Scores & Modern Extensions
+- https://conformalquant.com/guides/conformal-prediction-in-finance — Conformal Prediction in Finance: Guarantees, Claim Ladder & 160-Asset Fair Fight
+- https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control — FRTB Expected Shortfall (97.5% CVaR) & Distribution-Free Conformal Risk Control
 - https://conformalquant.com/research — Research Tear-Sheets, Monograph & 1-Page Executive Brief PDF
 - https://conformalquant.com/lean4-proofs — Lean 4.35.0 Machine-Checked Theorem Registry
 - https://conformalquant.com/mcp-and-sdk — Deterministic Quant MCP Server & Pure-NumPy Python SDK

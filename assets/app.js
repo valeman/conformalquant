@@ -89,48 +89,168 @@
     });
   });
 
-  // 6. Institutional Email Registration (/api/subscribe)
+  // 6. Two-Step 6-Digit Email Code Verification (/api/subscribe)
   document.querySelectorAll('[data-subscribe-form]').forEach(function (form) {
-    form.addEventListener('submit', function (ev) {
-      ev.preventDefault();
-      var msg = form.querySelector('.subscribe-msg');
-      var emailEl = form.querySelector('input[name="email"]');
-      var roleEl = form.querySelector('select[name="role"]');
-      var hpEl = form.querySelector('input[name="website"]');
-      var btn = form.querySelector('button[type="submit"]');
-      var email = (emailEl && emailEl.value || '').trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        if (msg) { msg.className = 'subscribe-msg err'; msg.textContent = 'Please enter a valid email address.'; }
+    var state = { step: 'request', email: '', role: '', challengeToken: '' };
+    var msg = form.querySelector('.subscribe-msg');
+    var emailEl = form.querySelector('input[name="email"]');
+    var roleEl = form.querySelector('select[name="role"]');
+    var hpEl = form.querySelector('input[name="website"]');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var initialBtnText = submitBtn ? submitBtn.textContent : 'Register';
+
+    // Inject inline 6-digit OTP verification panel (hidden until Step 1 succeeds)
+    var otpWrap = document.createElement('div');
+    otpWrap.className = 'subscribe-otp-panel';
+    otpWrap.hidden = true;
+    otpWrap.innerHTML =
+      '<div class="subscribe-otp-row">' +
+      '<input type="text" name="otp_code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="6-digit code" aria-label="6-digit email verification code" class="subscribe-otp-input" />' +
+      '<button type="button" class="btn btn-primary subscribe-otp-confirm">Confirm Code</button>' +
+      '</div>' +
+      '<div class="subscribe-otp-actions">' +
+      '<button type="button" class="subscribe-link-btn subscribe-otp-resend">Resend code</button>' +
+      '<span aria-hidden="true">&middot;</span>' +
+      '<button type="button" class="subscribe-link-btn subscribe-otp-reset">Use a different email</button>' +
+      '</div>';
+    if (msg && msg.parentNode === form) {
+      form.insertBefore(otpWrap, msg);
+    } else {
+      form.appendChild(otpWrap);
+    }
+
+    var otpInput = otpWrap.querySelector('.subscribe-otp-input');
+    var confirmBtn = otpWrap.querySelector('.subscribe-otp-confirm');
+    var resendBtn = otpWrap.querySelector('.subscribe-otp-resend');
+    var resetBtn = otpWrap.querySelector('.subscribe-otp-reset');
+
+    function setMsg(text, cls) {
+      if (!msg) return;
+      msg.className = 'subscribe-msg' + (cls ? ' ' + cls : '');
+      msg.textContent = text;
+    }
+
+    function showRequestStep() {
+      state.step = 'request';
+      state.challengeToken = '';
+      if (emailEl) { emailEl.hidden = false; emailEl.disabled = false; }
+      if (roleEl) { roleEl.hidden = false; roleEl.disabled = false; }
+      if (submitBtn) { submitBtn.hidden = false; submitBtn.disabled = false; submitBtn.textContent = initialBtnText; }
+      otpWrap.hidden = true;
+      if (otpInput) otpInput.value = '';
+    }
+
+    function showVerifyStep() {
+      state.step = 'verify';
+      if (emailEl) emailEl.hidden = true;
+      if (roleEl) roleEl.hidden = true;
+      if (submitBtn) submitBtn.hidden = true;
+      otpWrap.hidden = false;
+      if (otpInput) { otpInput.value = ''; otpInput.focus(); }
+    }
+
+    function requestCode() {
+      var email = (emailEl && emailEl.value || state.email || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        setMsg('Please enter a valid email address.', 'err');
         return;
       }
-      if (btn) btn.disabled = true;
-      if (msg) { msg.className = 'subscribe-msg'; msg.textContent = 'Registering...'; }
+      state.email = email;
+      state.role = roleEl ? roleEl.value : state.role;
+      if (submitBtn) submitBtn.disabled = true;
+      if (resendBtn) resendBtn.disabled = true;
+      setMsg('Sending 6-digit verification code...', '');
+
       fetch('/api/subscribe', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          email: email,
-          role: roleEl ? roleEl.value : '',
+          action: 'request',
+          email: state.email,
+          role: state.role,
           website: hpEl ? hpEl.value : '',
           source: form.getAttribute('data-source') || location.pathname,
         }),
       })
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
         .then(function (res) {
-          if (res.ok && res.data && res.data.ok) {
-            if (msg) { msg.className = 'subscribe-msg ok'; msg.textContent = res.data.message || 'Registered!'; }
-            if (emailEl) emailEl.value = '';
-            if (typeof window.cqTrack === 'function') window.cqTrack('email_register', form.getAttribute('data-source') || 'form');
+          if (res.ok && res.data && res.data.ok && res.data.challenge_token) {
+            state.challengeToken = res.data.challenge_token;
+            showVerifyStep();
+            setMsg(res.data.message || 'Check your inbox and enter the 6-digit verification code.', 'ok');
+            if (typeof window.cqTrack === 'function') window.cqTrack('email_otp_requested', form.getAttribute('data-source') || 'form');
           } else {
-            if (msg) { msg.className = 'subscribe-msg err'; msg.textContent = (res.data && res.data.error) || 'Registration failed. Please try again.'; }
+            setMsg((res.data && res.data.error) || 'Could not send verification code. Please try again.', 'err');
           }
         })
         .catch(function () {
-          if (msg) { msg.className = 'subscribe-msg err'; msg.textContent = 'Network error. Please try again.'; }
+          setMsg('Network error. Please try again.', 'err');
         })
         .finally(function () {
-          if (btn) btn.disabled = false;
+          if (submitBtn) submitBtn.disabled = false;
+          if (resendBtn) resendBtn.disabled = false;
         });
+    }
+
+    function verifyCode() {
+      var code = (otpInput && otpInput.value || '').replace(/[\s-]+/g, '');
+      if (!/^\d{6}$/.test(code)) {
+        setMsg('Please enter the 6-digit numeric code from your email.', 'err');
+        if (otpInput) otpInput.focus();
+        return;
+      }
+      if (confirmBtn) confirmBtn.disabled = true;
+      setMsg('Verifying code...', '');
+
+      fetch('/api/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          action: 'verify',
+          email: state.email,
+          code: code,
+          challenge_token: state.challengeToken,
+        }),
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
+        .then(function (res) {
+          if (res.ok && res.data && res.data.ok && res.data.verified) {
+            showRequestStep();
+            if (emailEl) emailEl.value = '';
+            setMsg(res.data.message || 'Email confirmed! You are registered.', 'ok');
+            if (typeof window.cqTrack === 'function') window.cqTrack('email_otp_verified', form.getAttribute('data-source') || 'form');
+          } else {
+            setMsg((res.data && res.data.error) || 'Verification failed. Check the code and try again.', 'err');
+          }
+        })
+        .catch(function () {
+          setMsg('Network error. Please try again.', 'err');
+        })
+        .finally(function () {
+          if (confirmBtn) confirmBtn.disabled = false;
+        });
+    }
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      if (state.step === 'verify') verifyCode();
+      else requestCode();
     });
+
+    if (confirmBtn) confirmBtn.addEventListener('click', verifyCode);
+    if (resendBtn) resendBtn.addEventListener('click', requestCode);
+    if (resetBtn) resetBtn.addEventListener('click', function () {
+      showRequestStep();
+      setMsg('', '');
+      if (emailEl) emailEl.focus();
+    });
+    if (otpInput) {
+      otpInput.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter') {
+          ev.preventDefault();
+          verifyCode();
+        }
+      });
+    }
   });
 })();

@@ -10,6 +10,7 @@ Public web portal for **[ConformalQuant](https://conformalquant.com)** — distr
 - **Pillar Guides:**
   - [What Is Conformal Prediction?](https://conformalquant.com/guides/what-is-conformal-prediction)
   - [Conformal Prediction in Finance](https://conformalquant.com/guides/conformal-prediction-in-finance)
+  - [FRTB Expected Shortfall (97.5% CVaR) & Conformal Risk Control](https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control)
 - **Research & Formal Verification Overview:**
   - [Research Benchmarks](https://conformalquant.com/research)
   - [Lean 4.35.0 Machine-Checked Proof Registry](https://conformalquant.com/lean4-proofs)
@@ -36,7 +37,7 @@ Public web portal for **[ConformalQuant](https://conformalquant.com)** — distr
   - `/api/region` — EU/UK/EEA region check for opt-in analytics gating.
   - `/api/dv` — First-party visitor token and runtime config delivery (secrets via Vercel Environment Variables only).
   - `/api/track` — First-party edge geo and behavioral telemetry collector.
-  - `/api/subscribe` — Research briefing registration with multi-ESP failover (`api/_lib/multi_esp_mailer.js`).
+  - `/api/subscribe` — Two-step 6-digit email verification code (OTP) registration, MX/disposable-domain validation, Resend contact persistence, RFC 8058 one-click unsubscribe, and multi-ESP circuit-breaker failover (`api/_lib/multi_esp_mailer.js`).
 
 ### Required Runtime Environment Variables (Vercel)
 

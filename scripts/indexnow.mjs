@@ -10,6 +10,7 @@ const DEFAULT_URLS = [
   'https://conformalquant.com/guides',
   'https://conformalquant.com/guides/what-is-conformal-prediction',
   'https://conformalquant.com/guides/conformal-prediction-in-finance',
+  'https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control',
   'https://conformalquant.com/research',
   'https://conformalquant.com/lean4-proofs',
   'https://conformalquant.com/mcp-and-sdk',
