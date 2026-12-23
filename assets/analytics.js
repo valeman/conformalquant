@@ -93,7 +93,7 @@
     overlay.innerHTML =
       '<div style="max-width:520px;width:100%;background:#111927;border:1px solid #33455F;border-top:3px solid #9B2226;border-radius:10px;padding:28px 30px;box-shadow:0 24px 64px rgba(0,0,0,.68);">' +
       '<div style="font-size:1.15rem;font-weight:700;color:#fff;margin-bottom:8px;">Privacy &amp; Analytics (EU / UK)</div>' +
-      '<p style="margin:0 0 18px;color:#CBD5E1;font-size:.93rem;line-height:1.6;">ConformalQuant uses analytics (Google Analytics, PostHog EU, and Microsoft Clarity) to measure institutional readership and research usage. No personal data is sold. See our <a href="/privacy" style="color:#E05257;text-decoration:underline;">Privacy Notice</a>.</p>' +
+      '<p style="margin:0 0 18px;color:#CBD5E1;font-size:.93rem;line-height:1.6;">ConformalQuant uses analytics to measure institutional readership and research usage. No personal data is sold. See our <a href="/privacy" style="color:#E05257;text-decoration:underline;">Privacy Notice</a>.</p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;">' +
       '<button id="cqConsentAccept" type="button" style="cursor:pointer;background:#9B2226;color:#fff;border:0;border-radius:6px;padding:10px 18px;font-weight:600;font-size:.9rem;">Accept Analytics</button>' +
       '<button id="cqConsentDecline" type="button" style="cursor:pointer;background:transparent;color:#CBD5E1;border:1px solid #33455F;border-radius:6px;padding:10px 16px;font-weight:600;font-size:.9rem;">Decline</button>' +

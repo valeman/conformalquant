@@ -368,7 +368,7 @@ export default async function handler(req, res) {
     if (getConfiguredProviders().length === 0) {
       return res.status(503).json({
         ok: false,
-        error: 'Email verification delivery is not yet connected (ESP API key pending).',
+        error: 'Email verification is temporarily unavailable. Please try again shortly.',
       });
     }
 
