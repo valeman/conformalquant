@@ -64,7 +64,8 @@
           proprietary trading desks, RIAs, asset allocators, and bank market-risk &amp; model-validation teams.
         </p>
         <div class="hero-actions">
-          <a href="https://valeriy.ai" class="btn btn-primary" target="_blank" rel="noopener">Initiate Inquiry via valeriy.ai &rarr;</a>
+          <a href="#nda-inquiry" class="btn btn-primary">Request Private NDA Evaluation &rarr;</a>
+          <a href="https://valeriy.ai" class="btn btn-secondary" target="_blank" rel="noopener">Initiate Inquiry via valeriy.ai</a>
           <a href="/assets/institutional_brief_rotfeld_ermoliev.pdf" class="btn btn-secondary" target="_blank" rel="noopener">Download 1-Page Executive Brief (PDF)</a>
         </div>
       </div>
@@ -104,6 +105,85 @@
               non-exchangeability and vendor timestamp traps, and deploying distribution-free risk control without hype.
             </p>
           </article>
+        </div>
+
+        <div class="section-head" id="proprietary-engines" style="margin-top:34px;margin-bottom:18px;">
+          <div>
+            <span class="eyebrow">Proprietary Engines &middot; Closed-Source &middot; On-Premise NDA Evaluation</span>
+            <h2>Black-Box Evaluation Tracks (Headline Benchmarks Only)</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card engine-card">
+            <div class="card-top">
+              <span class="badge badge-crimson">Track 01 &middot; Closed-Source</span>
+              <span class="mono muted" style="font-size:0.74rem;">BASEL III TAIL RISK</span>
+            </div>
+            <h3><code>RV-UCF v3</code> &mdash; Tail-Risk &amp; Regime Engine</h3>
+            <p>
+              Strictly causal risk-calibration and multi-asset crisis-protection engine rooted in <strong>Ryabko (1988)</strong>,
+              <strong>Vovk (1989)</strong>, <strong>Kraskovskii &amp; Teterina (1987)</strong>, and <strong>Dobrovidov (1971)</strong>.
+              Evaluated over 20 years of real market data with zero lookahead and 10&nbsp;bps round-trip costs.
+            </p>
+            <ul class="engine-list">
+              <li><strong>12/12 Kupiec &amp; 12/12 Christoffersen</strong> Basel&nbsp;III Green Zone across <code>SPY, QQQ, VIX, BTC, EURUSD, GLD</code> (vs. <code>GARCH(1,1)-t</code> <code>1/12</code> raw / <code>0/12</code> cleaned, <code>ACI</code> <code>7/12</code>).</li>
+              <li><strong>11-Asset Portfolio (2008&ndash;2026):</strong> <code>-5.99%</code> COVID DD, <code>-17.26%</code> GFC/Max DD, <code>-15.23%</code> 2022 DD; <code>3/3</code> portfolio Basel VaR &amp; <code>#1</code> 99% ES (<code>Z2 = +0.092</code>).</li>
+            </ul>
+            <div class="card-foot">
+              <span class="muted">Zero source/formulas disclosed publicly</span>
+              <a href="#nda-inquiry" data-select-track="Track 1 — RV-UCF v3 (Tail-Risk &amp; Regime Engine)">Select Track 1 &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card engine-card-alt">
+            <div class="card-top">
+              <span class="badge badge-emerald">Track 02 &middot; Closed-Source</span>
+              <span class="mono muted" style="font-size:0.74rem;">MULTI-LLM ROUTING</span>
+            </div>
+            <h3><code>SZ-D2</code> &mdash; Algebraic Multi-LLM Router</h3>
+            <p>
+              Sub-millisecond multi-LLM cost&ndash;quality routing and corruption-resilient consensus engine rooted in
+              <strong>Yu.&nbsp;I.&nbsp;Zhuravlev (1976&ndash;1983)</strong> and <strong>V.&nbsp;A.&nbsp;Glotov (1976)</strong>.
+              Validated via 10-fold out-of-fold CV across <strong>72,980 real RouterBench queries</strong> (11 production LLMs, 86 tasks).
+            </p>
+            <ul class="engine-list">
+              <li><strong>Cost Savings:</strong> <code>83.0%</code> at 95% GPT-4 quality, <code>68.0%</code> at 99% GPT-4, and <code>43.3%</code> at 100% GPT-4 (vs. <code>36.3%</code> Gradient Boosting &amp; <code>17.6%</code> MLP-MoE).</li>
+              <li><strong>Latency &amp; Robustness:</strong> <code>#1</code> 0-shot &amp; 5-shot AUACC at <code>0.002 ms/query</code> (<code>30&times;&ndash;51&times;</code> faster than Gradient Boosting) and <code>+10.25 pp</code> above GPT-4 under 65% simultaneous 4-model corruption.</li>
+            </ul>
+            <div class="card-foot">
+              <span class="muted">Zero source/formulas disclosed publicly</span>
+              <a href="#nda-inquiry" data-select-track="Track 2 — SZ-D2 (Algebraic Multi-LLM Router)">Select Track 2 &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="inquiry-card" id="nda-inquiry">
+          <span class="eyebrow" style="margin-bottom:8px;">Direct Email Inquiry Form</span>
+          <h3 style="margin-bottom:6px;">Contact Valery Manokhin &mdash; Private NDA Evaluation &amp; Advisory</h3>
+          <p class="muted" style="margin:0;font-size:0.9rem;max-width:78ch;">
+            Submit a direct inquiry for Track&nbsp;1 (<code>RV-UCF v3</code>), Track&nbsp;2 (<code>SZ-D2</code>), or institutional advisory. Messages deliver directly to Valery Manokhin&rsquo;s inbox with your work address set as reply-to.
+          </p>
+          <form class="inquiry-form" data-inquiry-form data-source="institutional_page_nda" novalidate>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+            <div class="inquiry-grid">
+              <input type="text" name="name" required placeholder="Full name" aria-label="Full name" />
+              <input type="email" name="email" required placeholder="work@institution.com" aria-label="Work email address" />
+              <input type="text" name="organization" required placeholder="Institution / Fund / AI Platform" aria-label="Organization" />
+              <select name="track" aria-label="Evaluation Track">
+                <option value="Track 1 — RV-UCF v3 (Tail-Risk &amp; Regime Engine)">Track 1 — RV-UCF v3 (Tail-Risk &amp; Regime Engine)</option>
+                <option value="Track 2 — SZ-D2 (Algebraic Multi-LLM Router)">Track 2 — SZ-D2 (Algebraic Multi-LLM Router)</option>
+                <option value="Both Tracks (RV-UCF v3 + SZ-D2)">Both Tracks (RV-UCF v3 + SZ-D2)</option>
+                <option value="Institutional Advisory / FRTB Validation / Workshop">Institutional Advisory / FRTB Validation / Workshop</option>
+              </select>
+            </div>
+            <textarea name="message" required placeholder="Briefly outline your desk, asset universe, or LLM routing workload (no confidential data required in this form)." aria-label="Evaluation inquiry details"></textarea>
+            <div class="inquiry-actions">
+              <span class="muted" style="font-size:0.78rem;">Bespoke bilateral scoping only &middot; Also reachable via <a href="https://valeriy.ai" target="_blank" rel="noopener">valeriy.ai</a></span>
+              <button type="submit" class="btn btn-primary">Send Private Inquiry &rarr;</button>
+            </div>
+            <p class="subscribe-msg" aria-live="polite"></p>
+          </form>
         </div>
 
         <div class="callout" style="margin-top:28px;">

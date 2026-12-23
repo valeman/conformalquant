@@ -15,7 +15,8 @@ Public web portal for **[ConformalQuant](https://conformalquant.com)** — distr
   - [Research Benchmarks](https://conformalquant.com/research)
   - [Lean 4.35.0 Machine-Checked Proof Registry](https://conformalquant.com/lean4-proofs)
   - [Deterministic Quant MCP & SDK Overview](https://conformalquant.com/mcp-and-sdk)
-  - [Institutional Briefings & Advisory](https://conformalquant.com/institutional)
+  - [Institutional Briefings & Private NDA Evaluations](https://conformalquant.com/institutional)
+  - [Proprietary Black-Box Showcase (Headline Benchmarks Only)](https://conformalquant.com/#proprietary-engines)
   - [1-Page Executive Brief (PDF)](https://conformalquant.com/assets/institutional_brief_rotfeld_ermoliev.pdf)
 - **Machine-Readable Discovery:** `robots.txt`, `sitemap.xml`, `rss.xml`, `llms.txt`, `llms-full.txt`
 

@@ -702,10 +702,132 @@
               asset managers, RIAs, and bank market-risk teams.
             </p>
             <div class="card-foot">
-              <span class="muted">Direct inquiry via valeriy.ai</span>
+              <span class="muted">Direct inquiry via email or valeriy.ai</span>
               <a href="/institutional">Institutional Engagement &rarr;</a>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="proprietary-engines">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Proprietary Engines &middot; Closed-Source &middot; On-Premise NDA Evaluation</span>
+            <h2>Black-Box Institutional Engines (Tracks 1 &amp; 2)</h2>
+            <p class="muted" style="margin:0;max-width:74ch;">
+              Alongside our open research pillars above, ConformalQuant maintains two strictly closed-source proprietary
+              engines evaluated out-of-sample with zero lookahead. Public disclosure below is limited strictly to headline
+              empirical benchmarks and historical mathematical lineage—no source code, internal formulas, or parameters are
+              published.
+            </p>
+          </div>
+          <a href="#nda-inquiry" class="btn btn-primary btn-sm">Request Private NDA Evaluation &rarr;</a>
+        </div>
+
+        <div class="grid-2">
+          <article class="card engine-card">
+            <div class="card-top">
+              <span class="badge badge-crimson">Track 01 &middot; Closed-Source</span>
+              <span class="mono muted" style="font-size:0.74rem;">BASEL III TAIL RISK</span>
+            </div>
+            <h3><code>RV-UCF v3</code> &mdash; Tail-Risk &amp; Regime Calibration Engine</h3>
+            <p>
+              Strictly causal multi-asset Value-at-Risk, Expected Shortfall, and crisis-regime risk engine rooted in four
+              foundational pillars of Soviet mathematical statistics: <strong>Boris Ryabko (1988)</strong>,
+              <strong>Vladimir Vovk (1989)</strong>, <strong>A.&nbsp;Ye.&nbsp;Kraskovskii &amp; Ye.&nbsp;I.&nbsp;Teterina (1987)</strong>,
+              and <strong>A.&nbsp;V.&nbsp;Dobrovidov (1971)</strong>.
+            </p>
+            <div class="engine-metrics">
+              <div class="engine-metric">
+                <strong>12 / 12</strong>
+                <span>Kupiec &amp; Christoffersen Basel&nbsp;III Green Zone (6 markets &times; 2 tails)</span>
+              </div>
+              <div class="engine-metric">
+                <strong>-5.99%</strong>
+                <span>2020 COVID drawdown (#1; -17.26% GFC, -15.23% 2022, net 10&nbsp;bps)</span>
+              </div>
+              <div class="engine-metric">
+                <strong>3 / 3</strong>
+                <span>Portfolio Basel VaR (90/95/99%) &amp; #1 99% ES (<code>Z2 = +0.092</code>)</span>
+              </div>
+            </div>
+            <ul class="engine-list">
+              <li><strong>20-Year Unmodified Raw Markets (<code>SPY, QQQ, VIX, BTC, EURUSD, GLD</code>):</strong> <code>12/12</code> Basel&nbsp;III Green Zone vs. <code>ACI</code> (<code>7/12</code>), <code>AgACI</code> (<code>4/12</code>), <code>HistSim</code> (<code>3/12</code>), <code>GARCH(1,1)-t</code> (<code>1/12</code> raw / <code>0/12</code> cleaned), and <code>Split-Conformal</code> (<code>0/12</code>).</li>
+              <li><strong>11-Asset Institutional Portfolio (<code>2008&ndash;2026</code>, <code>4,706</code> OOS days, net 10&nbsp;bps):</strong> Lowest max drawdown across all tested risk-parity baselines (<code>-17.26%</code> vs. <code>-22.64%</code> 20d RP &amp; <code>-22.92%</code> GARCH-<em>t</em> RP), Net Sharpe <code>+0.638</code>, Calmar <code>+0.234</code>.</li>
+              <li><strong>99% Expected Shortfall Calibration:</strong> <code>#1</code> Acerbi&ndash;Szekely <code>Z2 = +0.092</code> (<code>ES_ratio = 1.081</code>, McNeil&ndash;Frey <code>p = 0.051</code>) vs. <code>+0.582</code> for <code>GARCH(1,1)-t</code>.</li>
+            </ul>
+            <div class="card-foot">
+              <span class="muted">Blind on-premise PnL / VaR tape evaluation under mutual NDA</span>
+              <a href="#nda-inquiry" data-select-track="Track 1 — RV-UCF v3 (Tail-Risk &amp; Regime Engine)">Inquire on Track 1 &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card engine-card-alt">
+            <div class="card-top">
+              <span class="badge badge-emerald">Track 02 &middot; Closed-Source</span>
+              <span class="mono muted" style="font-size:0.74rem;">ENTERPRISE LLM ROUTING</span>
+            </div>
+            <h3><code>SZ-D2</code> &mdash; Sub-Millisecond Algebraic Multi-LLM Router</h3>
+            <p>
+              Ultra-low-latency multi-model routing and adversarial hallucination-suppression engine grounded in
+              Academician <strong>Yu.&nbsp;I.&nbsp;Zhuravlev&rsquo;s</strong> algebraic recognition school (1976&ndash;1983)
+              and <strong>V.&nbsp;A.&nbsp;Glotov&rsquo;s</strong> committee decision theory (1976). Evaluated via strict
+              10-fold out-of-fold CV on <strong>72,980 real RouterBench queries</strong> across 11 production LLMs and 86 tasks.
+            </p>
+            <div class="engine-metrics">
+              <div class="engine-metric">
+                <strong>43%&ndash;83%</strong>
+                <span>API cost saved at 100% (<code>43.3%</code>), 99% (<code>68.0%</code>), and 95% (<code>83.0%</code>) GPT-4 quality</span>
+              </div>
+              <div class="engine-metric">
+                <strong>0.002 ms</strong>
+                <span>Per-query routing latency (<code>30&times;&ndash;51&times;</code> faster than Gradient Boosting)</span>
+              </div>
+              <div class="engine-metric">
+                <strong>+10.25 pp</strong>
+                <span>Above GPT-4 under 65% simultaneous 4-model corruption (<code>79.22%</code> vs. <code>68.97%</code>)</span>
+              </div>
+            </div>
+            <ul class="engine-list">
+              <li><strong>Pre-Execution Single-LLM Routing (#1 Overall AUACC):</strong> Wins both 0-shot (<code>0.7636</code> vs. Gradient Boosting <code>0.7608</code>, <code>p = 0.0039</code>; MLP-MoE <code>0.7554</code>, <code>p = 0.0020</code>) and 5-shot (<code>0.7846</code> vs. <code>0.7827</code>, <code>p = 0.0488</code>).</li>
+              <li><strong>100% Frontier Quality Parity:</strong> Cuts inference spend by <code>43.3%</code> at full GPT-4 accuracy (vs. <code>36.3%</code> Gradient Boosting, <code>33.0%</code> Logistic, and <code>17.6%</code> MLP-MoE) with zero synthetic LLM outputs and zero test-time cost leakage.</li>
+              <li><strong>Adversarial Corruption Resilience:</strong> Under 65% localized corruption across GPT-4, Claude-v2, Yi-34B, and GPT-3.5, maintains <code>79.22%</code> accuracy vs. <code>68.97%</code> GPT-4 and <code>61.77%</code> Uniform Majority Vote (<code>+17.45 pp</code>).</li>
+            </ul>
+            <div class="card-foot">
+              <span class="muted">Blind on-premise LLM log benchmark under mutual NDA</span>
+              <a href="#nda-inquiry" data-select-track="Track 2 — SZ-D2 (Algebraic Multi-LLM Router)">Inquire on Track 2 &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="inquiry-card" id="nda-inquiry">
+          <span class="eyebrow" style="margin-bottom:8px;">Direct Institutional Contact</span>
+          <h3 style="margin-bottom:6px;">Request a Private On-Premise NDA Evaluation</h3>
+          <p class="muted" style="margin:0;font-size:0.9rem;max-width:78ch;">
+            Interested in evaluating <code>RV-UCF v3</code> on proprietary historical PnL/VaR streams or <code>SZ-D2</code> on internal multi-LLM prompt logs inside your own VPC? Submit a direct inquiry below—messages route directly to Valery Manokhin&rsquo;s inbox for bilateral NDA scoping, or initiate contact via <a href="https://valeriy.ai" target="_blank" rel="noopener">valeriy.ai</a>.
+          </p>
+          <form class="inquiry-form" data-inquiry-form data-source="home_proprietary_engines" novalidate>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+            <div class="inquiry-grid">
+              <input type="text" name="name" required placeholder="Full name" aria-label="Full name" />
+              <input type="email" name="email" required placeholder="work@institution.com" aria-label="Work email address" />
+              <input type="text" name="organization" required placeholder="Institution / Fund / AI Platform" aria-label="Organization" />
+              <select name="track" aria-label="Evaluation Track">
+                <option value="Track 1 — RV-UCF v3 (Tail-Risk &amp; Regime Engine)">Track 1 — RV-UCF v3 (Tail-Risk &amp; Regime Engine)</option>
+                <option value="Track 2 — SZ-D2 (Algebraic Multi-LLM Router)">Track 2 — SZ-D2 (Algebraic Multi-LLM Router)</option>
+                <option value="Both Tracks (RV-UCF v3 + SZ-D2)">Both Tracks (RV-UCF v3 + SZ-D2)</option>
+                <option value="Institutional Advisory / FRTB Validation / Workshop">Institutional Advisory / FRTB Validation / Workshop</option>
+              </select>
+            </div>
+            <textarea name="message" required placeholder="Briefly describe your asset universe, risk/routing workload, or evaluation objective (no confidential data required here)." aria-label="Evaluation inquiry details"></textarea>
+            <div class="inquiry-actions">
+              <span class="muted" style="font-size:0.78rem;">Strictly closed-source IP. All NDA evaluations and licensing terms are scoped bilaterally following owner review.</span>
+              <button type="submit" class="btn btn-primary">Send Private Inquiry &rarr;</button>
+            </div>
+            <p class="subscribe-msg" aria-live="polite"></p>
+          </form>
         </div>
       </div>
     </section>

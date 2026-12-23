@@ -3,3 +3,4 @@ README.md
 .gitignore
 .DS_Store
 scripts/test_subscribe_otp.mjs
+scripts/test_inquiry.mjs

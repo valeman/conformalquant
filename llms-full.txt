@@ -81,6 +81,19 @@ SECTION 3: VERIFIED BENCHMARKS & MACHINE-CHECKED LEAN 4.35.0 THEOREMS
    - ConformalHAR-X-Recency achieves #1 daily MSE 4.4684 (-17.3% vs Dudek et al. 5.40, 0.38s CPU); ConformalHAR-X-RegimeDamped achieves #1 weekly H=5 MSE 17.3368.
 
 ================================================================================
+SECTION 3B: PROPRIETARY CLOSED-SOURCE ENGINES (ON-PREMISE NDA EVALUATION ONLY)
+================================================================================
+Public disclosure is limited strictly to headline out-of-sample benchmarks and historical mathematical lineage (no source code, formulas, or parameters published):
+1. Track 1 — RV-UCF v3 (Tail-Risk & Regime Calibration Engine):
+   - Historical lineage: Boris Ryabko (1988), Vladimir Vovk (1989), A. Ye. Kraskovskii & Ye. I. Teterina (1987), A. V. Dobrovidov (1971).
+   - 20-year unmodified raw markets (SPY, QQQ, VIX, BTC, EURUSD, GLD): 12/12 Kupiec & 12/12 Christoffersen Basel III Green Zone vs GARCH(1,1)-t (1/12 raw / 0/12 cleaned), ACI (7/12), AgACI (4/12), HistSim (3/12), Split-Conformal (0/12).
+   - 11-asset institutional portfolio (2008-2026, 4,706 OOS days, net 10 bps): -5.99% COVID DD (#1), -17.26% GFC/Max DD, -15.23% 2022 DD; 3/3 portfolio Basel VaR (90/95/99%) & #1 99% Expected Shortfall (Acerbi-Szekely Z2 = +0.092, ES_ratio = 1.081).
+2. Track 2 — SZ-D2 (Sub-Millisecond Algebraic Multi-LLM Router):
+   - Historical lineage: Yu. I. Zhuravlev (1976-1983), V. A. Glotov (1976).
+   - 10-fold OOF CV on 72,980 real RouterBench queries (11 LLMs, 86 tasks): 83.0% cost savings at 95% GPT-4 quality, 68.0% at 99% GPT-4, 43.3% at 100% GPT-4; #1 0-shot (0.7636) and 5-shot (0.7846) AUACC at 0.002 ms/query (30x-51x faster than Gradient Boosting); +10.25 pp above GPT-4 under 65% simultaneous 4-model corruption (79.22% vs 68.97%).
+- Direct Private NDA Inquiry: https://conformalquant.com/#nda-inquiry or https://conformalquant.com/institutional#nda-inquiry (also https://valeriy.ai).
+
+================================================================================
 SECTION 4: CANONICAL URLS & DISCLAIMER
 ================================================================================
 - https://conformalquant.com/

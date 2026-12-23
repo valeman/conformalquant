@@ -32,6 +32,11 @@ Every result separates mathematical guarantee (G1-G5 taxonomy), empirical calibr
    - Re-evaluation of Dudek et al. (2026) across 1,318 OOS days (2020-2025): proves the Decile-10 Tree Extrapolation Cliff and achieves #1 daily VIX MSE 4.4684 (-17.3% vs 5.40, 0.38s CPU).
    - Theorem proving volatility-normalized conformal predictive systems collapse residual information gap I(Z;X)=0 and strictly improve proper scores via Brocker-Gneiting reliability reduction.
 
+## Proprietary Closed-Source Engines (On-Premise NDA Evaluation Only — Headline Benchmarks)
+1. **Track 1 — `RV-UCF v3` (Tail-Risk & Regime Calibration Engine):** Rooted in Ryabko (1988), Vovk (1989), A. Ye. Kraskovskii & Ye. I. Teterina (1987), and A. V. Dobrovidov (1971). 12/12 Kupiec & 12/12 Christoffersen Basel III Green Zone across SPY, QQQ, VIX, BTC, EURUSD, GLD (vs GARCH(1,1)-t 1/12 raw / 0/12 cleaned); 11-asset portfolio (2008-2026, net 10 bps) -5.99% COVID DD, -17.26% GFC/Max DD, -15.23% 2022 DD; 3/3 portfolio Basel VaR & #1 99% Expected Shortfall (Z2 = +0.092).
+2. **Track 2 — `SZ-D2` (Sub-Millisecond Algebraic Multi-LLM Router):** Rooted in Yu. I. Zhuravlev (1976-1983) and V. A. Glotov (1976). Evaluated via 10-fold OOF CV on 72,980 real RouterBench queries (11 LLMs, 86 tasks): 83.0% cost savings at 95% GPT-4 quality, 68.0% at 99% GPT-4, 43.3% at 100% GPT-4; #1 0-shot (0.7636) and 5-shot (0.7846) AUACC at 0.002 ms/query (30x-51x faster than Gradient Boosting); +10.25 pp above GPT-4 under 65% simultaneous 4-model corruption (79.22% vs 68.97%).
+- Direct Private NDA Inquiry: https://conformalquant.com/#nda-inquiry or https://conformalquant.com/institutional#nda-inquiry (also https://valeriy.ai).
+
 ## Pages
 - https://conformalquant.com/ — Overview & Interactive Verified Performance Matrix
 - https://conformalquant.com/guides — Technical Primers & Quantitative Finance Field Guides

@@ -253,4 +253,104 @@
       });
     }
   });
+
+  // 7. Direct Institutional NDA Evaluation Inquiry Form (/api/inquiry)
+  document.querySelectorAll('[data-select-track]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var trackVal = btn.getAttribute('data-select-track');
+      var form = document.querySelector('[data-inquiry-form]');
+      if (!form) return;
+      var selectEl = form.querySelector('select[name="track"]');
+      if (selectEl && trackVal) {
+        for (var i = 0; i < selectEl.options.length; i++) {
+          if (selectEl.options[i].value === trackVal) {
+            selectEl.value = trackVal;
+            break;
+          }
+        }
+      }
+      var nameEl = form.querySelector('input[name="name"]');
+      if (nameEl) setTimeout(function () { nameEl.focus(); }, 250);
+    });
+  });
+
+  document.querySelectorAll('[data-inquiry-form]').forEach(function (form) {
+    var msg = form.querySelector('.subscribe-msg');
+    var submitBtn = form.querySelector('button[type="submit"]');
+    var initialText = submitBtn ? submitBtn.textContent : 'Send NDA Inquiry';
+
+    function setMsg(text, cls) {
+      if (!msg) return;
+      msg.className = 'subscribe-msg' + (cls ? ' ' + cls : '');
+      msg.textContent = text;
+    }
+
+    form.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = ((form.querySelector('input[name="name"]') || {}).value || '').trim();
+      var email = ((form.querySelector('input[name="email"]') || {}).value || '').trim();
+      var organization = ((form.querySelector('input[name="organization"]') || {}).value || '').trim();
+      var track = ((form.querySelector('select[name="track"]') || {}).value || '').trim();
+      var message = ((form.querySelector('textarea[name="message"]') || {}).value || '').trim();
+      var website = ((form.querySelector('input[name="website"]') || {}).value || '').trim();
+
+      if (name.length < 2) {
+        setMsg('Please enter your name.', 'err');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+        setMsg('Please enter a valid work email address.', 'err');
+        return;
+      }
+      if (organization.length < 2) {
+        setMsg('Please enter your institution or organization.', 'err');
+        return;
+      }
+      if (message.length < 15) {
+        setMsg('Please describe your evaluation scope (at least 15 characters).', 'err');
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+      }
+      setMsg('Dispatching inquiry...', '');
+
+      fetch('/api/inquiry', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          organization: organization,
+          track: track,
+          message: message,
+          website: website,
+          source: form.getAttribute('data-source') || location.pathname,
+        }),
+      })
+        .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, data: j }; }); })
+        .then(function (res) {
+          if (res.ok && res.data && res.data.ok) {
+            form.reset();
+            setMsg(res.data.message || 'Inquiry sent.', 'ok');
+            if (typeof window.cqTrack === 'function') {
+              window.cqTrack('nda_inquiry_submitted', track || form.getAttribute('data-source') || 'form');
+            }
+          } else {
+            setMsg((res.data && res.data.error) || 'Could not dispatch inquiry. Please try again.', 'err');
+          }
+        })
+        .catch(function () {
+          setMsg('Network error. Please try again or reach out via valeriy.ai.', 'err');
+        })
+        .finally(function () {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = initialText;
+          }
+        });
+    });
+  });
 })();

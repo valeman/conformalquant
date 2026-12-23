@@ -885,3 +885,100 @@ pre code { background: transparent; padding: 0; font-size: inherit; }
   color: var(--crimson);
   text-decoration: none;
 }
+
+/* Proprietary Black-Box Engines & Direct NDA Inquiry Form */
+.engine-card {
+  border-top: 3.5px solid var(--crimson);
+}
+.engine-card-alt {
+  border-top: 3.5px solid var(--emerald);
+}
+.engine-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 14px 0 16px;
+}
+.engine-metric {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 10px 12px;
+}
+.engine-metric strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.engine-metric span {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 3px;
+  line-height: 1.35;
+}
+.engine-list {
+  margin: 0 0 16px 18px;
+  color: var(--ink-2);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.engine-list li { margin-bottom: 6px; }
+.inquiry-card {
+  background: var(--bg-elev);
+  border: 1px solid var(--border-strong);
+  border-left: 4px solid var(--navy);
+  border-radius: var(--radius);
+  padding: 26px 28px;
+  box-shadow: var(--shadow-sm);
+  margin-top: 24px;
+}
+.inquiry-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+.inquiry-form input[type="text"],
+.inquiry-form input[type="email"],
+.inquiry-form select,
+.inquiry-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+}
+.inquiry-form input[type="text"],
+.inquiry-form input[type="email"],
+.inquiry-form select {
+  height: 42px;
+}
+.inquiry-form textarea {
+  min-height: 92px;
+  resize: vertical;
+  margin-top: 12px;
+}
+.inquiry-form input:focus,
+.inquiry-form select:focus,
+.inquiry-form textarea:focus {
+  outline: 2px solid var(--crimson);
+  outline-offset: 1px;
+}
+.inquiry-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+@media (max-width: 760px) {
+  .engine-metrics, .inquiry-grid { grid-template-columns: 1fr; }
+}

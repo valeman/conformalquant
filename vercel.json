@@ -66,6 +66,7 @@
     "api/track.js": { "maxDuration": 10 },
     "api/dv.js": { "maxDuration": 10 },
     "api/region.js": { "maxDuration": 10 },
-    "api/subscribe.js": { "maxDuration": 15 }
+    "api/subscribe.js": { "maxDuration": 15 },
+    "api/inquiry.js": { "maxDuration": 15 }
   }
 }
