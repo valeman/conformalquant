@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ConformalQuant — Formally Verified Quantitative Finance &amp; Distribution-Free Risk Control</title>
-  <meta name="description" content="Institutional quantitative finance powered by distribution-free conformal risk control, non-convex spectral portfolio geometry (Rotfeld 1967), measure-space DRO (Ermoliev 1984), and machine-checked Lean 4.35.0 proofs." />
+  <title>ConformalQuant — Formally Verified Quantitative Finance</title>
+  <meta name="description" content="Formally verified quantitative finance: conformal risk control, Rotfeld (1967) spectral geometry, Ermoliev (1984) DRO, and Lean 4.35.0 proofs." />
   <meta name="author" content="Valery Manokhin, PhD, MBA, CQF" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://conformalquant.com/" />
@@ -32,32 +32,68 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    "name": "ConformalQuant",
-    "url": "https://conformalquant.com/",
-    "description": "Institutional quantitative finance, distribution-free conformal risk control, non-convex spectral portfolio geometry, and Lean 4.35.0 formally verified quantitative tooling.",
-    "author": {
-      "@type": "Person",
-      "@id": "https://valeriy.ai/#person",
-      "name": "Valery Manokhin",
-      "honorificSuffix": "PhD, MBA, CQF",
-      "url": "https://valeriy.ai/",
-      "sameAs": [
-        "https://orcid.org/0000-0003-4040-554X",
-        "https://scholar.google.com/citations?user=e_AaIGYAAAAJ",
-        "https://www.linkedin.com/in/vmanokhin/",
-        "https://x.com/predict_addict",
-        "https://github.com/valeman",
-        "https://valeman.substack.com/",
-        "https://valeman.medium.com",
-        "https://www.youtube.com/@valeman_1"
-      ]
-    },
-    "copyrightHolder": {
-      "@type": "Person",
-      "name": "Valery Manokhin"
-    },
-    "copyrightYear": 2026
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://conformalquant.com/#organization",
+        "name": "ConformalQuant",
+        "url": "https://conformalquant.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://conformalquant.com/og-image.png",
+          "width": 1200,
+          "height": 630
+        },
+        "description": "Institutional quantitative finance, distribution-free conformal risk control, non-convex spectral portfolio geometry, and Lean 4.35.0 formally verified quantitative tooling.",
+        "founder": {
+          "@type": "Person",
+          "@id": "https://valeriy.ai/#person",
+          "name": "Valery Manokhin",
+          "honorificSuffix": "PhD, MBA, CQF",
+          "url": "https://valeriy.ai/"
+        },
+        "sameAs": [
+          "https://github.com/valeman/conformalquant",
+          "https://valeriy.ai/",
+          "https://x.com/predict_addict",
+          "https://www.linkedin.com/in/vmanokhin/",
+          "https://valeman.substack.com/",
+          "https://github.com/valeman"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://conformalquant.com/#website",
+        "name": "ConformalQuant",
+        "url": "https://conformalquant.com/",
+        "description": "Institutional quantitative finance, distribution-free conformal risk control, non-convex spectral portfolio geometry, and Lean 4.35.0 formally verified quantitative tooling.",
+        "publisher": {
+          "@id": "https://conformalquant.com/#organization"
+        },
+        "author": {
+          "@type": "Person",
+          "@id": "https://valeriy.ai/#person",
+          "name": "Valery Manokhin",
+          "honorificSuffix": "PhD, MBA, CQF",
+          "url": "https://valeriy.ai/",
+          "sameAs": [
+            "https://orcid.org/0000-0003-4040-554X",
+            "https://scholar.google.com/citations?user=e_AaIGYAAAAJ",
+            "https://www.linkedin.com/in/vmanokhin/",
+            "https://x.com/predict_addict",
+            "https://github.com/valeman",
+            "https://valeman.substack.com/",
+            "https://valeman.medium.com",
+            "https://www.youtube.com/@valeman_1"
+          ]
+        },
+        "copyrightHolder": {
+          "@type": "Person",
+          "name": "Valery Manokhin"
+        },
+        "copyrightYear": 2026
+      }
+    ]
   }
   </script>
   <meta name="ahrefs-site-verification" content="7eb9af75ea503a4db1e8cb433bdc1a4f3760916dea0523bc4fc92935d3dbe135" />
@@ -807,6 +843,7 @@
           <ul>
             <li><a href="/">Overview &amp; Benchmarks</a></li>
             <li><a href="/guides">Technical Guides</a></li>
+            <li><a href="/guides/frtb-expected-shortfall-conformal-risk-control">FRTB Expected Shortfall Guide</a></li>
             <li><a href="/research">Research Vault</a></li>
             <li><a href="/lean4-proofs">Lean 4.35.0 Proofs</a></li>
             <li><a href="/mcp-and-sdk">Quant MCP &amp; SDK</a></li>

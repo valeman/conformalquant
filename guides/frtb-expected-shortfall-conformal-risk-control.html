@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>FRTB Expected Shortfall (97.5% CVaR) &amp; Conformal Risk Control | ConformalQuant</title>
-  <meta name="description" content="Institutional guide to Basel III/IV FRTB Expected Shortfall (97.5% CVaR) using distribution-free conformal risk control and Ermoliev-Gaivoronski (1984) dual measure-space DRO, kernel-verified in Lean 4.35.0." />
+  <title>FRTB Expected Shortfall &amp; Conformal Risk — ConformalQuant</title>
+  <meta name="description" content="Basel III FRTB 97.5% Expected Shortfall via distribution-free conformal risk control and Ermoliev-Gaivoronski (1984) dual DRO, verified in Lean 4.35.0." />
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
   <link rel="canonical" href="https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -12,10 +12,15 @@
   <meta property="og:type" content="article" />
   <meta property="og:site_name" content="ConformalQuant" />
   <meta property="og:title" content="FRTB Expected Shortfall (97.5% CVaR) &amp; Conformal Risk Control" />
-  <meta property="og:description" content="How Ermoliev-Gaivoronski (1984) measure-space dual DRO and conformal risk control solve Basel III FRTB 97.5% Expected Shortfall across 36 years of market regimes." />
+  <meta property="og:description" content="How Ermoliev-Gaivoronski (1984) measure-space dual DRO and conformal risk control solve Basel III FRTB 97.5% Expected Shortfall across 36 years of regimes." />
   <meta property="og:url" content="https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control" />
   <meta property="og:image" content="https://conformalquant.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FRTB Expected Shortfall (97.5% CVaR) &amp; Conformal Risk Control" />
+  <meta name="twitter:description" content="Basel III FRTB 97.5% Expected Shortfall via distribution-free conformal risk control and Ermoliev (1984) dual DRO, verified in Lean 4.35.0." />
+  <meta name="twitter:image" content="https://conformalquant.com/og-image.png" />
   <meta name="twitter:creator" content="@predict_addict" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -26,28 +31,35 @@
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "TechArticle",
+        "@type": "Article",
         "headline": "FRTB Expected Shortfall (97.5% CVaR) and Distribution-Free Conformal Risk Control",
         "description": "How Ermoliev and Gaivoronski (1984) measure-space dual DRO and conformal risk control address Basel III FRTB 97.5% Expected Shortfall backtesting and capital efficiency.",
         "author": {
           "@type": "Person",
-          "name": "Valery Manokhin, PhD, MBA, CQF",
-          "url": "https://valeriy.ai",
+          "@id": "https://valeriy.ai/#person",
+          "name": "Valery Manokhin",
+          "honorificSuffix": "PhD, MBA, CQF",
+          "url": "https://valeriy.ai/",
           "sameAs": [
             "https://github.com/valeman",
             "https://x.com/predict_addict",
-            "https://www.linkedin.com/in/valeriy-manokhin-phd-mba-cqf-709b8864/",
-            "https://valeman.substack.com"
+            "https://www.linkedin.com/in/vmanokhin/",
+            "https://valeman.substack.com/"
           ]
         },
         "publisher": {
           "@type": "Organization",
           "name": "ConformalQuant",
-          "url": "https://conformalquant.com"
+          "url": "https://conformalquant.com/",
+          "logo": {
+            "@type": "ImageObject",
+            "url": "https://conformalquant.com/og-image.png"
+          }
         },
         "datePublished": "2026-12-23",
         "dateModified": "2026-12-23",
         "mainEntityOfPage": "https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control",
+        "url": "https://conformalquant.com/guides/frtb-expected-shortfall-conformal-risk-control",
         "image": "https://conformalquant.com/og-image.png",
         "keywords": ["FRTB Expected Shortfall", "CVaR 97.5", "Conformal Risk Control", "Ermoliev Gaivoronski 1984", "Basel III Market Risk", "Distributionally Robust Optimization", "Lean 4"],
         "isPartOf": {
@@ -101,10 +113,13 @@
 </head>
 <body>
   <header class="site-header">
-    <div class="container nav-inner">
+    <div class="container header-inner">
       <a href="/" class="brand">
         <span class="brand-mark">CQ</span>
-        <span>ConformalQuant<small>FORMALLY VERIFIED QUANT FINANCE</small></span>
+        <span>
+          <span class="brand-name">ConformalQuant</span>
+          <span class="brand-sub">Verified Quant Research</span>
+        </span>
       </a>
       <nav class="nav-links" id="nav-links" aria-label="Primary Navigation">
         <a href="/">Overview</a>
@@ -310,7 +325,7 @@
             <a href="https://valeriy.ai" target="_blank" rel="noopener">valeriy.ai</a>
             <a href="https://github.com/valeman" target="_blank" rel="noopener">GitHub</a>
             <a href="https://x.com/predict_addict" target="_blank" rel="noopener">X / Twitter</a>
-            <a href="https://www.linkedin.com/in/valeriy-manokhin-phd-mba-cqf-709b8864/" target="_blank" rel="noopener">LinkedIn</a>
+            <a href="https://www.linkedin.com/in/vmanokhin/" target="_blank" rel="noopener">LinkedIn</a>
             <a href="https://valeman.substack.com" target="_blank" rel="noopener">Substack</a>
           </div>
         </div>
