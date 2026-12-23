@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Deterministic Quant MCP &amp; Python SDK — ConformalQuant</title>
+  <meta name="description" content="Read-only deterministic Quant MCP server and pure-NumPy/SciPy Python SDK exposing Rotfeld (1967) covariance shrinkage, Ermoliev (1984) FRTB CVaR DRO, RobLev-Fin, and conformal risk control with SHA-256 audit hashes and Lean 4 provenance." />
+  <link rel="canonical" href="https://conformalquant.com/mcp-and-sdk" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">CQ</span>
+        <span>
+          <span class="brand-name">ConformalQuant</span>
+          <span class="brand-sub">Verified Quant Research</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/guides">Guides</a>
+        <a href="/research">Research</a>
+        <a href="/lean4-proofs">Lean 4 Proofs</a>
+        <a href="/mcp-and-sdk" class="active">MCP &amp; SDK</a>
+        <a href="/institutional">Institutional</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle">DARK</button>
+        <a href="/assets/institutional_brief_rotfeld_ermoliev.pdf" class="btn btn-primary btn-sm" target="_blank" rel="noopener">1-Page Brief (PDF)</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">The AI Orchestrates &middot; The Math Is Deterministic &middot; The Theorems Are Machine-Checked</span>
+        <h1>Deterministic Quant MCP Server &amp; Pure-NumPy SDK</h1>
+        <p class="lead">
+          LLM agents should never approximate a covariance matrix, Expected Shortfall bound, or conformal quantile in
+          natural language. <code>conformalquant-mcp</code> exposes read-only, deterministic numerical tools backed by
+          pure-NumPy/SciPy estimators, returning exact SHA-256 input/output audit hashes and Lean&nbsp;4 theorem
+          provenance on every invocation.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <span class="eyebrow">Model Context Protocol (MCP) Architecture</span>
+        <h2>Read-Only Deterministic Tool Surface</h2>
+        <p class="muted" style="max-width:72ch;margin-bottom:20px;">
+          Designed for institutional AI copilots (Claude, Cursor, internal bank/fund agents) with zero external
+          telemetry, zero state mutation, and deterministic floating-point reproducibility.
+        </p>
+
+        <div data-tab-group>
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab-btn active" data-tab="t-cov"><code>rotfeld_portfolio_covariance</code></button>
+            <button type="button" class="tab-btn" data-tab="t-cvar"><code>ermoliev_frtb_cvar_dro</code></button>
+            <button type="button" class="tab-btn" data-tab="t-crc"><code>ermoliev_conformal_risk_control</code></button>
+            <button type="button" class="tab-btn" data-tab="t-lora"><code>rotfeld_lora_certificate</code></button>
+          </div>
+
+          <div class="tab-panel active" data-panel="t-cov">
+            <div class="grid-2">
+              <div class="code-block">
+                <div class="code-head"><span>MCP Request &middot; rotfeld_portfolio_covariance</span><button type="button" class="copy-btn">COPY</button></div>
+                <pre><code>{
+  "tool": "rotfeld_portfolio_covariance",
+  "arguments": {
+    "returns_matrix": [[0.0041, -0.0023, ...]],
+    "p": 0.5,
+    "mode": "correlation_schatten",
+    "compute_minvar_weights": true,
+    "long_only": true,
+    "max_weight": 0.25
+  }
+}</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="code-head"><span>Deterministic Audit Response</span><button type="button" class="copy-btn">COPY</button></div>
+                <pre><code>{
+  "status": "ok",
+  "estimator": "RotfeldCorrCovariance(p=0.5)",
+  "condition_number_before": 412.84,
+  "condition_number_after": 34.19,
+  "weights": [0.25, 0.25, 0.1117, ...],
+  "provenance": {
+    "lean4_module": "Rotfeld1967",
+    "theorems": ["rotfeld_eq2_rational_subadd_cleared"],
+    "scale_equivariance_err": 1.11e-16,
+    "audit_sha256": "deterministic_payload_digest"
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="t-cvar">
+            <div class="grid-2">
+              <div class="code-block">
+                <div class="code-head"><span>MCP Request &middot; ermoliev_frtb_cvar_dro</span><button type="button" class="copy-btn">COPY</button></div>
+                <pre><code>{
+  "tool": "ermoliev_frtb_cvar_dro",
+  "arguments": {
+    "calibration_losses": [0.012, 0.031, ...],
+    "beta": 0.975,
+    "gamma": 8.0,
+    "moment_features": [[0.0, 0.0], [1.0, 0.0], ...],
+    "moment_caps_hi": [0.25, 0.12]
+  }
+}</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="code-head"><span>Deterministic Audit Response</span><button type="button" class="copy-btn">COPY</button></div>
+                <pre><code>{
+  "status": "ok",
+  "estimator": "ErmolievExpectedShortfallDRO",
+  "cvar_975_ermoliev_1984": 0.04646,
+  "cvar_975_pure_gamma_jrc23": 0.04703,
+  "capital_tightening_bps": 5.7,
+  "guarantee_class": "G2 (Quantified Shift + Dual Cert)",
+  "provenance": {
+    "lean4_module": "Ermoliev1984",
+    "theorems": [
+      "ermoliev_le_pure_gamma",
+      "ermoliev_weak_duality_cert",
+      "ermoliev_3zone_upper_cap"
+    ]
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="t-crc">
+            <div class="grid-2">
+              <div class="code-block">
+                <div class="code-head"><span>MCP Request &middot; ermoliev_conformal_risk_control</span><button type="button" class="copy-btn">COPY</button></div>
+                <pre><code>{
+  "tool": "ermoliev_conformal_risk_control",
+  "arguments": {
+    "loss_grid_cal": [[0.0, 0.12, 0.45], ...],
+    "lambda_grid": [0.1, 0.2, 0.3, 0.4, 0.5],
+    "alpha": 0.10,
+    "gamma": 4.0,
+    "covariate_balance_bounds": {"lo": [-0.05], "hi": [0.05]}
+  }
+}</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="code-head"><span>Deterministic Audit Response</span><button type="button" class="copy-btn">COPY</button></div>
+                <pre><code>{
+  "status": "ok",
+  "estimator": "ErmolievConformalRiskDRO",
+  "lambda_hat_ermoliev": 0.3554,
+  "lambda_hat_pure_gamma": 0.4129,
+  "conservatism_reduction_pct": 13.9,
+  "provenance": {
+    "lean4_module": "Ermoliev1984",
+    "theorems": ["ermoliev_weak_duality_cert"]
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="t-lora">
+            <div class="grid-2">
+              <div class="code-block">
+                <div class="code-head"><span>MCP Request &middot; rotfeld_lora_certificate</span><button type="button" class="copy-btn">COPY</button></div>
+                <pre><code>{
+  "tool": "rotfeld_lora_certificate",
+  "arguments": {
+    "adapter_singular_values": [[1.42, 0.88, 0.51], [1.15, 0.74, 0.49]],
+    "mu": 1.0,
+    "certificate_type": "fredholm_logdet_and_rational"
+  }
+}</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="code-head"><span>Deterministic Audit Response</span><button type="button" class="copy-btn">COPY</button></div>
+                <pre><code>{
+  "status": "ok",
+  "rotfeld_fredholm_bound": 2.914,
+  "classical_kyfan_nuclear_bound": 5.190,
+  "tightening_factor": 1.78,
+  "provenance": {
+    "lean4_module": "Rotfeld1967",
+    "theorems": [
+      "rotfeld_fredholm_factor_submult",
+      "rotfeld_weyl_triangle_fredholm",
+      "rotfeld_weyl_triangle_rational_cleared"
+    ]
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <span class="eyebrow">Pure-NumPy / SciPy Estimators</span>
+        <h2>Python SDK Usage Patterns</h2>
+        <div class="grid-2">
+          <div class="code-block">
+            <div class="code-head"><span>rotfeld_spectral &middot; scikit-learn compatible</span><button type="button" class="copy-btn">COPY</button></div>
+            <pre><code>from rotfeld_spectral import RotfeldCorrCovariance, rotfeld_lora_certificate
+
+cov_est = RotfeldCorrCovariance(p=0.5).fit(X_train)
+Sigma_hat = cov_est.covariance_
+
+cert = rotfeld_lora_certificate(adapters_sv_list, mu=1.0)
+print(cert["fredholm_bound"], cert["tightening_vs_kyfan"])</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head"><span>ermoliev_dro &middot; FRTB CVaR &amp; Shifted CRC</span><button type="button" class="copy-btn">COPY</button></div>
+            <pre><code>from ermoliev_dro import ErmolievExpectedShortfallDRO, ErmolievConformalRiskDRO
+
+es_dro = ErmolievExpectedShortfallDRO(beta=0.975, gamma=8.0)
+cvar_bound = es_dro.bound(
+    losses=L_cal,
+    phi=vix_regime_indicators,
+    b_lo=[0.0, 0.0],
+    b_hi=[cap25, cap32],
+)</code></pre>
+          </div>
+        </div>
+
+        <div class="grid-2" style="margin-top:8px;">
+          <div class="code-block">
+            <div class="code-head"><span>conformal_finance &middot; RobLev-Fin v2 + Joint FZ0</span><button type="button" class="copy-btn">COPY</button></div>
+            <pre><code>from conformal_finance.roblev_fin import RobLevFin, estimate_var_es, fz0_var_es_loss
+
+model = RobLevFin(ohlc_weight=0.70, pool_size=1500, knn_weight=0.25)
+Q_pred = model.predict_quantiles(ret_pct, open_p, high_p, low_p, close_p)
+var_975, es_975 = estimate_var_es(Q_pred, alpha=0.025)
+loss_fz0 = fz0_var_es_loss(-ret_pct, var_975, es_975, alpha=0.025)</code></pre>
+          </div>
+
+          <div class="code-block">
+            <div class="code-head"><span>pyconformal &middot; Venn-Abers Regulated Credit PD</span><button type="button" class="copy-btn">COPY</button></div>
+            <pre><code>from pyconformal import VennAbers
+
+va = VennAbers()
+va.calibrate(scores=p_raw_cal, y=y_cal)
+pairs = va.predict_p0_p1(scores=p_raw_test)  # [p0, p1] per account
+p0, p1 = pairs[:, 0], pairs[:, 1]
+p_reg = p1 / (1.0 - p0 + p1)</code></pre>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:20px;">
+          <strong class="label">Integration &amp; Access</strong>
+          Open-source core libraries (<code>pyconformal</code>, <code>conformalforecasting</code>, <code>conformal_finance</code>,
+          <code>ConformalMSSA</code>) are published on GitHub. For desk-grade <code>conformalquant-mcp</code> deployment,
+          private-cloud installation, or institutional licensing inquiries, contact via <a href="/institutional">/institutional</a>
+          or <a href="https://valeriy.ai" target="_blank" rel="noopener">valeriy.ai</a>.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div class="disclaimer">
+          <strong>Technical Disclaimer:</strong> Deterministic software and MCP tooling execute verified statistical
+          estimators on user-supplied inputs; deployment inside regulated capital or trading workflows requires
+          institution-specific model validation and governance review.
+        </div>
+        <div>Copyright &copy; 2026 Valery Manokhin. All rights reserved. &middot; <a href="/">conformalquant.com</a> &middot; <a href="/privacy">Privacy</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+  <script src="/assets/analytics.js" defer></script>
+</body>
+</html>

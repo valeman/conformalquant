@@ -1,0 +1,97 @@
+# ConformalQuant — Complete Machine-Readable Knowledge Index (llms-full.txt)
+
+Canonical URL: https://conformalquant.com/
+Author: Valery Manokhin, PhD, MBA, CQF (PhD in Machine Learning, Royal Holloway, University of London; supervised by Vladimir Vovk, co-creator of conformal prediction)
+ORCID: https://orcid.org/0000-0003-4040-554X
+Author Website & Advisory: https://valeriy.ai/
+Books: https://valeriy.ai/books/ (Conformal Prediction for Finance, Applied Conformal Prediction, Probabilistic Forecasting with Conformal Prediction in Python, Mastering Modern Time Series Forecasting, Forecasting Metrics That Don't Lie)
+Social & Code: GitHub https://github.com/valeman | LinkedIn https://www.linkedin.com/in/vmanokhin/ | X https://x.com/predict_addict | Substack https://valeman.substack.com/ | Medium https://valeman.medium.com | Google Scholar https://scholar.google.com/citations?user=e_AaIGYAAAAJ
+Copyright © 2026 Valery Manokhin. All rights reserved.
+
+================================================================================
+SECTION 1: WHAT IS CONFORMAL PREDICTION?
+================================================================================
+Conformal prediction, developed by Vladimir Vovk, Alex Gammerman, and Glenn Shafer, converts point or quantile forecasts from any underlying model (linear, econometric, gradient boosted, neural, or foundation model) into prediction intervals, label sets, or predictive distributions with finite-sample coverage guarantees under exchangeability.
+
+Core finite-sample split-conformal formula:
+Given n mature calibration nonconformity scores S_1, ..., S_n and target miscoverage alpha in (0, 1), compute the order statistic index:
+  k = ceil((n + 1) * (1 - alpha))
+Return q = S_(k) if k <= n, and +inf if k = n + 1. Under exchangeability of (S_1, ..., S_n, S_{n+1}),
+  1 - alpha <= P(Y_{n+1} in C_n(X_{n+1})) < 1 - alpha + 1/(n+1) (under continuous scores without ties).
+
+Modern Conformal Extensions:
+1. Locally Normalized Nonconformity Scores: Z = (Y - mu_hat(X)) / sigma_hat(X). Collapses the single-shape mutual-information gap I(Z; X) = 0 on heteroscedastic location-scale processes and strictly beats misspecified parametric densities (Gaussian, Student-t, Laplace) by KL(p_Z || h_param) > 0.
+2. Conformalized Quantile Regression (CQR, Romano et al. 2019): wraps learned conditional quantiles [q_lo(x), q_hi(x)] with signed endpoint violation scores.
+3. Adaptive Conformal Inference (ACI, Gibbs & Candes 2021): updates alpha_{t+1} = alpha_t + gamma * (alpha - E_t) for distribution-free long-run time-averaged error control.
+4. Venn-Abers Predictors (Vovk & Petej 2014): multiprobability [p0, p1] calibration via isotonic regression for binary/credit PD calibration.
+5. Conformal Predictive Systems (CPS, Vovk et al. 2019/2020/2022): full predictive distributions supporting expected-utility integration and universal consistency.
+6. Conformal Risk Control (CRC) & Measure-Space Dual DRO (Ermoliev & Gaivoronski 1984): controls general monotone losses under covariate shift and unobserved confounding.
+7. Proper-Score Gains (Brocker-Gneiting decomposition): strictly proper scores (CRPS, WIS, Interval Score) decompose as UNC - RES + REL; conformal recalibration eliminates REL > 0 and strictly improves proper scores (verified across 407 strictly post-cutoff datasets where CQR/ScaledCQR improves Amazon Chronos-3 Rel-WIS from 0.6225 to 0.6025 and cuts >5pp coverage failures 4x from 63.9% to 16.2%).
+
+================================================================================
+SECTION 2: CONFORMAL PREDICTION IN FINANCE — GOVERNING THESIS & TAXONOMY
+================================================================================
+Governing thesis (from Valery Manokhin's book *Conformal Prediction for Finance*):
+"Calibration is not alpha. It is the discipline that tells you what a forecast can support."
+
+Three-Layer Evaluation Model:
+- Layer 1 (Predictive Object): exact target random variable, horizon, units, issue timestamp, maturity timestamp.
+- Layer 2 (Validity / Calibration Claim): explicit guarantee class G1-G5 (marginal vs conditional vs online average vs empirical).
+- Layer 3 (Decision Rule): action map, loss/utility, transaction costs, financing, exposure matching, and constraints.
+
+Guarantee Taxonomy (G1-G5):
+- G1: Exchangeable finite-sample validity (exact rank theorem).
+- G2: Quantified non-exchangeability / Measure-DRO duality (explicit discrepancy/TV penalty or weak-duality bound printed).
+- G3: Online time-average control (ACI long-run rate, NOT next-step conditional coverage).
+- G4: Group-conditional validity (prespecified Mondrian partitions with sparse-group fallback).
+- G5: Empirical calibration only (sealed chronological evaluation on rolling/dependent financial pipelines).
+
+Five-Rung Claim Ladder:
+- Rung 1: Exact finite-sample validity under exchangeability.
+- Rung 2: Dependence or shift bound with explicit error term.
+- Rung 3: Sealed chronological empirical calibration (Kupiec POF, Christoffersen independence).
+- Rung 4: Comparative forecasting accuracy vs strong classical incumbents (GARCH-t, FHS, EVT, CAViaR, HAR) under strictly proper scores (WIS, IS95, Fissler-Ziegel FZ0).
+- Rung 5: Decision & capital utility after costs, financing, caps, and ablations.
+
+Why Financial Data Break Textbook Exchangeability:
+Volatility clustering, overlapping multi-day horizons (requiring strict maturity-queue embargoing s <= t - h), cross-sectional factor dependence, periodic model refitting, survivorship bias, development selection, and policy/action feedback (credit reject inference, market impact).
+
+================================================================================
+SECTION 3: VERIFIED BENCHMARKS & MACHINE-CHECKED LEAN 4.35.0 THEOREMS
+================================================================================
+1. S. Yu. Rotfeld (Leningrad, 1967, FAA 1(3):95-96) — Non-Convex Spectral Geometry:
+   - Lean 4.35.0: 5/5 theorems verified, 0 sorry, [propext, Quot.sound] (`rotfeld_1967.lean`).
+   - KF 100 Portfolios (2004-2026, d=100, T=126, 4,656 days, 10 bps): Rotfeld_1967_Corr achieves #1 standalone Gross Sharpe 1.065, Net Sharpe 0.734 vs Ledoit-Wolf QIS 0.961 / 0.688 and POET 0.977 / 0.650; beats LW Linear on OOS vol at p=4.85e-11.
+   - 21 Liquid Cross-Asset ETFs + SHY (2007-2026, 4,830 days, 5 bps): Rotfeld_1967_Corr_LO beats Ledoit-Wolf QIS on every metric (6.31% vol, 0.777 Net Sharpe, -18.31% Max DD vs 6.32% / 0.771 / -18.70%).
+   - Multi-adapter LoRA spectral perturbation certificates: 0/2,000 violations, 1.69x to 4.77x tighter than Ky Fan / nuclear bounds.
+
+2. Yu. M. Ermoliev & A. A. Gaivoronski (Kiev / IIASA WP-84-46, 1984) — Measure-Space Dual DRO:
+   - Lean 4.35.0: 5/5 theorems verified, 0 sorry, [propext, Quot.sound] (`ermoliev_1984.lean`).
+   - 36-Year Real US Market Basel III FRTB CVaR_97.5 (1992-2026, 415 quarters, 132 crisis quarters, CBOE VIX): #1 FRTB Loss 6.451%, beating Wasserstein DRO (+33.4%, p=3.05e-43), Delage-Ye (+12.3%, p=4.21e-31, saving 30.2% capital), and Jin-Ren-Candes 2023 (p=1.34e-5 on CVaR_97.5; p=1.94e-9 on CVaR_95) with identical 90.91% crisis coverage.
+   - Fused Rotfeld (1967) + Ermoliev (1984) on KF 100 + VIX: #1 Gross Sharpe 1.108, #1 Net Sharpe 0.749, #1 Max DD -24.12%, #1 Calmar 0.421, #1 Daily CVaR_97.5 1.725%.
+   - Causal ITE Sensitivity vs Jin-Ren-Candes (PNAS 2023): tightens bounds by -13.5% (Gamma=3) to -24.3% (Gamma=5, 100% win rate, p=8.1e-12) using zero extra data.
+
+3. RobLev-Fin v2 & 160-Asset 19-Year Multi-Crisis Fair Fight (2008-2026, 735,050 OOS asset-days):
+   - Zero-MLE 5-scale rough-HAR + causal GK/Parkinson/YZ OHLC range + CLV + pure 1,500-bar empirical conformal pool + lag-weighted Pattern-kNN.
+   - 121-0 BH-FDR DM wins vs rescaled GJR-GARCH-t (4.9x faster), 160-0 vs ConformalNaive, #1 GM WIS (0.7790) & MCS (p=1.000) across all 144 exchange-traded & crypto assets, 0/735,050 quantile inversions.
+   - Official M6 100-Asset Competition: 0.15602 RPS (#1 / 163 teams) with causal Student-t copula + rough-HAR20 (Rung 4), while 2022 risk-only/TSMOM portfolios trailed equal weight on IR (confirming "Calibration is not alpha" at Rung 5).
+
+4. VIX Conformal Forecasting (`ConformalHAR-X`, 1,318 OOS days, 2020-2025, RepOD doi:10.18150/LF0FUW):
+   - Proves the Decile-10 Tree Extrapolation Cliff (level-space GBDTs fail at MSE 24.67-32.88 during March 2020 VIX=82.69 vs train max 40.74; log-delta + Duan smearing slashes tree MSE by -83.9%).
+   - ConformalHAR-X-Recency achieves #1 daily MSE 4.4684 (-17.3% vs Dudek et al. 5.40, 0.38s CPU); ConformalHAR-X-RegimeDamped achieves #1 weekly H=5 MSE 17.3368.
+
+================================================================================
+SECTION 4: CANONICAL URLS & DISCLAIMER
+================================================================================
+- https://conformalquant.com/
+- https://conformalquant.com/guides
+- https://conformalquant.com/guides/what-is-conformal-prediction
+- https://conformalquant.com/guides/conformal-prediction-in-finance
+- https://conformalquant.com/research
+- https://conformalquant.com/lean4-proofs
+- https://conformalquant.com/mcp-and-sdk
+- https://conformalquant.com/institutional
+- https://conformalquant.com/assets/institutional_brief_rotfeld_ermoliev.pdf
+- https://conformalquant.com/rss.xml
+
+Disclaimer: All historical backtests, benchmarks, formal proofs, and software on conformalquant.com are quantitative research for educational and institutional evaluation—not personalized investment, trading, legal, or regulatory advice.

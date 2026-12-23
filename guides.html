@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Guides &amp; Primers — Conformal Prediction &amp; Quantitative Finance | ConformalQuant</title>
+  <meta name="description" content="In-depth institutional primers on conformal prediction, finite-sample distribution-free guarantees, conformal prediction in finance, volatility, VaR/ES, credit calibration, and Lean 4 formal proofs." />
+  <meta name="author" content="Valery Manokhin, PhD, MBA, CQF" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://conformalquant.com/guides" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="ConformalQuant RSS" href="/rss.xml" />
+  <link rel="alternate" type="text/plain" title="LLMs Index" href="/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs Full Index" href="/llms-full.txt" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ConformalQuant" />
+  <meta property="og:title" content="Conformal Prediction &amp; Quantitative Finance Guides — ConformalQuant" />
+  <meta property="og:description" content="Authoritative technical primers on what conformal prediction is, how it works in quantitative finance, and what actually survives out-of-sample." />
+  <meta property="og:url" content="https://conformalquant.com/guides" />
+  <meta property="og:image" content="https://conformalquant.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@predict_addict" />
+  <meta name="twitter:image" content="https://conformalquant.com/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "ConformalQuant Technical Guides",
+    "url": "https://conformalquant.com/guides",
+    "author": {
+      "@type": "Person",
+      "@id": "https://valeriy.ai/#person",
+      "name": "Valery Manokhin",
+      "url": "https://valeriy.ai/"
+    },
+    "hasPart": [
+      {
+        "@type": "TechArticle",
+        "headline": "What Is Conformal Prediction? Finite-Sample Guarantees, Scores, and Modern Extensions",
+        "url": "https://conformalquant.com/guides/what-is-conformal-prediction"
+      },
+      {
+        "@type": "TechArticle",
+        "headline": "Conformal Prediction in Finance: What It Guarantees, What It Doesn't, and What Actually Works",
+        "url": "https://conformalquant.com/guides/conformal-prediction-in-finance"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">CQ</span>
+        <span>
+          <span class="brand-name">ConformalQuant</span>
+          <span class="brand-sub">Verified Quant Research</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/guides" class="active">Guides</a>
+        <a href="/research">Research</a>
+        <a href="/lean4-proofs">Lean 4 Proofs</a>
+        <a href="/mcp-and-sdk">MCP &amp; SDK</a>
+        <a href="/institutional">Institutional</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle">DARK</button>
+        <a href="/assets/institutional_brief_rotfeld_ermoliev.pdf" class="btn btn-primary btn-sm" target="_blank" rel="noopener">1-Page Brief (PDF)</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Technical Primers &amp; Field Guides</span>
+        <h1>Conformal Prediction &amp; Quantitative Finance Guides</h1>
+        <p class="lead">
+          Rigorous, primary-source reference guides written by Valery Manokhin, PhD, MBA, CQF (PhD supervised by
+          Vladimir Vovk, co-creator of conformal prediction)—bridging finite-sample theory, proper scoring rules,
+          and institutional financial deployment.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-crimson">Foundational Guide</span>
+              <span class="mono muted" style="font-size:0.75rem;">10 MIN READ</span>
+            </div>
+            <h2><a href="/guides/what-is-conformal-prediction" style="color:inherit;">What Is Conformal Prediction? Finite-Sample Guarantees, Scores, and Modern Extensions</a></h2>
+            <p>
+              The exact Vovk–Gammerman–Shafer rank proof, why <code>&lceil;(n+1)(1-&alpha;)&rceil;</code> is non-negotiable,
+              how locally normalized scores, CQR, ACI, Venn-Abers, and Conformal Predictive Systems work—and why
+              conformal calibration strictly improves proper scoring rules (WIS &amp; CRPS) rather than sacrificing sharpness.
+            </p>
+            <div class="card-foot">
+              <span class="muted">Includes Python code &amp; FAQ</span>
+              <a href="/guides/what-is-conformal-prediction">Read Full Guide &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-emerald">Flagship Quant Guide</span>
+              <span class="mono muted" style="font-size:0.75rem;">14 MIN READ</span>
+            </div>
+            <h2><a href="/guides/conformal-prediction-in-finance" style="color:inherit;">Conformal Prediction in Finance: What It Guarantees, What It Doesn't, and What Actually Works</a></h2>
+            <p>
+              Why financial time series break textbook exchangeability, the Three-Layer Model, the <code>G1–G5</code>
+              Guarantee Taxonomy, the Five-Rung Claim Ladder, realized volatility, VaR &amp; Expected Shortfall (FRTB),
+              regulated credit (IFRS&nbsp;9 / CECL / SR&nbsp;26-2), why calibration is not alpha, and 160-asset Fair Fight evidence.
+            </p>
+            <div class="card-foot">
+              <span class="muted">Companion to the 303-page monograph</span>
+              <a href="/guides/conformal-prediction-in-finance">Read Full Guide &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-3" style="margin-top:24px;">
+          <article class="card">
+            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Book</span>
+            <h3><em>Conformal Prediction for Finance</em></h3>
+            <p>The complete 10-chapter, 9-appendix practitioner monograph establishing the Fair Fight protocol and <code>RobLev-Fin v2</code>.</p>
+            <div class="card-foot">
+              <a href="https://valeriy.ai/books/conformal-prediction-for-finance/" target="_blank" rel="noopener">Book Page on valeriy.ai &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Book</span>
+            <h3><em>Applied Conformal Prediction</em></h3>
+            <p>Comprehensive practitioner guide to conformal prediction across regression, classification, time series, and Venn-Abers calibration.</p>
+            <div class="card-foot">
+              <a href="https://valeriy.ai/books/applied-conformal-prediction/" target="_blank" rel="noopener">Book Page on valeriy.ai &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Book</span>
+            <h3><em>Probabilistic Forecasting with Conformal Prediction in Python</em></h3>
+            <p>Hands-on distribution-free probabilistic forecasting in Python paired with <code>pyconformal</code> and <code>conformalforecasting</code>.</p>
+            <div class="card-foot">
+              <a href="https://valeriy.ai/books/probabilistic-forecasting-with-conformal-prediction/" target="_blank" rel="noopener">Book Page on valeriy.ai &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="subscribe-card" style="margin-top:34px;">
+          <div>
+            <span class="eyebrow" style="margin-bottom:8px;">Research Briefings</span>
+            <h3 style="margin-bottom:6px;">Register for Verified Research &amp; Release Notifications</h3>
+            <p class="muted" style="margin:0;font-size:0.9rem;">
+              Receive occasional notices when new Lean&nbsp;4 proofs, quantitative finance research tear-sheets, or open-source releases publish. No spam; reply unsubscribe at any time.
+            </p>
+          </div>
+          <form class="subscribe-form" data-subscribe-form data-source="guides_index" novalidate>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+            <input type="email" name="email" required placeholder="work@institution.com" aria-label="Email address" />
+            <select name="role" aria-label="Role or Desk">
+              <option value="">Role / Desk (optional)</option>
+              <option value="Portfolio Manager / Quant Research">Portfolio Manager / Quant Research</option>
+              <option value="Market Risk / FRTB / Model Validation">Market Risk / FRTB / Model Validation</option>
+              <option value="RIA / Asset Allocator">RIA / Asset Allocator</option>
+              <option value="Academic / Graduate Researcher">Academic / Graduate Researcher</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Register</button>
+            <p class="subscribe-msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div class="disclaimer">
+          <strong>Quantitative Research Disclaimer:</strong> All guides, formulas, and historical benchmarks on
+          <code>conformalquant.com</code> are educational quantitative research—not personalized investment, trading,
+          legal, or regulatory advice.
+        </div>
+        <div>
+          Copyright &copy; 2026 Valery Manokhin. All rights reserved. &middot;
+          <a href="https://valeriy.ai/" target="_blank" rel="noopener">valeriy.ai</a> &middot;
+          <a href="https://www.linkedin.com/in/vmanokhin/" target="_blank" rel="noopener">LinkedIn</a> &middot;
+          <a href="https://x.com/predict_addict" target="_blank" rel="noopener">X (@predict_addict)</a> &middot;
+          <a href="https://valeman.substack.com/" target="_blank" rel="noopener">Substack</a> &middot;
+          <a href="https://github.com/valeman" target="_blank" rel="noopener">GitHub</a> &middot;
+          <a href="/privacy">Privacy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+  <script src="/assets/analytics.js" defer></script>
+</body>
+</html>

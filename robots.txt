@@ -1,0 +1,75 @@
+# ConformalQuant.com — Search & AI Agent Discovery Policy
+# Welcome legitimate search engines & AI research/citation agents; block hostile scrapers.
+
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# Explicit welcome for Search Engines & AI Citation / Reading Agents (GEO)
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+User-agent: AhrefsBot
+Allow: /
+Disallow: /api/
+
+# Block aggressive / hostile scrapers & SEO link-farm crawlers (also enforced at Vercel Edge)
+User-agent: Bytespider
+Disallow: /
+
+User-agent: PetalBot
+Disallow: /
+
+User-agent: PanguBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+Sitemap: https://conformalquant.com/sitemap.xml
+# RSS Feed: https://conformalquant.com/rss.xml
+# LLM Summary Index: https://conformalquant.com/llms.txt
+# Complete Machine-Readable Knowledge Index: https://conformalquant.com/llms-full.txt
+# 1-Page Executive Brief: https://conformalquant.com/assets/institutional_brief_rotfeld_ermoliev.pdf

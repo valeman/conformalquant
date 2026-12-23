@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>ConformalQuant — Formally Verified Quantitative Finance &amp; Conformal Risk Control</title>
+    <link>https://conformalquant.com/</link>
+    <description>Distribution-free conformal risk control, non-convex spectral portfolio geometry (Rotfeld 1967), measure-space dual DRO (Ermoliev 1984), Lean 4.35.0 proofs, and empirical quantitative finance research by Valery Manokhin, PhD, MBA, CQF.</description>
+    <language>en-us</language>
+    <copyright>Copyright 2026 Valery Manokhin. All rights reserved.</copyright>
+    <lastBuildDate>Wed, 23 Dec 2026 12:30:00 GMT</lastBuildDate>
+    <atom:link href="https://conformalquant.com/rss.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Conformal Prediction in Finance: What It Guarantees, What It Doesn't, and What Actually Works</title>
+      <link>https://conformalquant.com/guides/conformal-prediction-in-finance</link>
+      <guid>https://conformalquant.com/guides/conformal-prediction-in-finance</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Complete institutional guide to conformal prediction in quantitative finance: Three-Layer Model, G1-G5 guarantee taxonomy, Five-Rung Claim Ladder, realized volatility, VaR and Expected Shortfall, regulated credit (IFRS 9 / CECL / SR 26-2), why calibration is not alpha, and 160-asset Fair Fight benchmarks.</description>
+    </item>
+    <item>
+      <title>What Is Conformal Prediction? Finite-Sample Guarantees, Scores, and Modern Extensions</title>
+      <link>https://conformalquant.com/guides/what-is-conformal-prediction</link>
+      <guid>https://conformalquant.com/guides/what-is-conformal-prediction</guid>
+      <pubDate>Wed, 23 Dec 2026 12:00:00 GMT</pubDate>
+      <description>Rigorous introduction to conformal prediction: Vovk-Gammerman-Shafer rank proofs, exact ceil((n+1)(1-alpha)) quantiles, normalized scores, CQR, ACI, Venn-Abers, Conformal Predictive Systems, and why normalized conformal calibration strictly improves proper scoring rules.</description>
+    </item>
+    <item>
+      <title>Rotfeld (1967) &amp; Ermoliev (1984): 10/10 Lean 4.35.0 Machine-Checked Quantitative Theorems</title>
+      <link>https://conformalquant.com/lean4-proofs</link>
+      <guid>https://conformalquant.com/lean4-proofs</guid>
+      <pubDate>Wed, 23 Dec 2026 11:00:00 GMT</pubDate>
+      <description>Kernel-verified Lean 4.35.0 formal proof registry for non-convex spectral portfolio geometry (Rotfeld 1967) and dual measure-space DRO for Basel III FRTB Expected Shortfall (Ermoliev &amp; Gaivoronski 1984).</description>
+    </item>
+    <item>
+      <title>Deterministic Quant MCP Server &amp; Pure-NumPy Python SDK</title>
+      <link>https://conformalquant.com/mcp-and-sdk</link>
+      <guid>https://conformalquant.com/mcp-and-sdk</guid>
+      <pubDate>Wed, 23 Dec 2026 11:00:00 GMT</pubDate>
+      <description>Read-only deterministic MCP server and pure-NumPy/SciPy quantitative finance estimators with SHA-256 input/output audit digests and Lean 4 theorem provenance.</description>
+    </item>
+  </channel>
+</rss>

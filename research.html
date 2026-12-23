@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Research Vault — ConformalQuant</title>
+  <meta name="description" content="Technical tear-sheets on S. Yu. Rotfeld (1967), Yu. M. Ermoliev & A. A. Gaivoronski (1984), Conformal Prediction for Finance (RobLev-Fin v2, 160-asset Fair Fight), VIX ConformalHAR-X, and closing the Conformal Information Gap." />
+  <link rel="canonical" href="https://conformalquant.com/research" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "ConformalQuant Research Vault",
+    "url": "https://conformalquant.com/research",
+    "author": { "@type": "Person", "name": "Valery Manokhin", "url": "https://valeriy.ai" },
+    "copyrightHolder": { "@type": "Person", "name": "Valery Manokhin" },
+    "copyrightYear": 2026
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand">
+        <span class="brand-mark">CQ</span>
+        <span>
+          <span class="brand-name">ConformalQuant</span>
+          <span class="brand-sub">Verified Quant Research</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="/">Overview</a>
+        <a href="/guides">Guides</a>
+        <a href="/research" class="active">Research</a>
+        <a href="/lean4-proofs">Lean 4 Proofs</a>
+        <a href="/mcp-and-sdk">MCP &amp; SDK</a>
+        <a href="/institutional">Institutional</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle">DARK</button>
+        <a href="/assets/institutional_brief_rotfeld_ermoliev.pdf" class="btn btn-primary btn-sm" target="_blank" rel="noopener">1-Page Brief (PDF)</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <div class="container">
+        <span class="eyebrow">Research Vault &amp; Technical Tear-Sheets</span>
+        <h1>Archival Theorems &amp; Large-Scale Financial Fair Fights</h1>
+        <p class="lead">
+          Four interconnected quantitative research programs—combining primary-source mathematical recovery from
+          Leningrad (1967) and Kiev (1984), Lean&nbsp;4.35.0 formal verification, and strictly causal multi-decade
+          empirical benchmarks with zero lookahead and transparent CORAL boundary reporting.
+        </p>
+        <div class="hero-actions">
+          <a href="/assets/institutional_brief_rotfeld_ermoliev.pdf" class="btn btn-primary" target="_blank" rel="noopener">Download 1-Page Executive Brief (PDF)</a>
+          <a href="/lean4-proofs" class="btn btn-secondary">View Lean 4 Formal Proofs</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tear-Sheet 1: Rotfeld 1967 -->
+    <section class="section" id="rotfeld-1967">
+      <div class="container">
+        <span class="eyebrow">Research Tear-Sheet 01 &middot; Leningrad 1967</span>
+        <h2>S.&nbsp;Yu.&nbsp;Rotfeld (1967): Non-Convex Spectral Geometry for High-Dimensional Portfolios &amp; LoRA Merging</h2>
+        <p class="lead">
+          <strong>Primary Source:</strong> S.&nbsp;Yu.&nbsp;Rotfeld (1967), <em>&ldquo;Remarks on the singular numbers of a sum of completely continuous operators,&rdquo;</em>
+          <em>Funktsional'nyi Analiz i Ego Prilozheniya</em> 1(3):95–96 (<code>mn:faa2838</code>, <code>arXiv=0</code>, <code>OpenAlex=0</code>).
+        </p>
+
+        <div class="grid-2" style="margin-top:22px;">
+          <div class="card">
+            <h3>High-Dimensional Covariance Estimation</h3>
+            <p>
+              Standard linear and nonlinear shrinkage (Ledoit–Wolf 2004/2022 QIS) operates under convex spectral
+              geometry. Applying Rotfeld's concave Schatten-<em>p</em> spectral regularization in correlation space
+              (<code>Rotfeld_1967_Corr</code>) preserves dominant factor structure while compressing estimation noise in
+              high-dimensional regimes (<em>c = d/T = 0.794</em>).
+            </p>
+            <ul style="margin:0 0 12px 18px;color:var(--ink-2);font-size:0.9rem;">
+              <li><strong>KF 100 Portfolios (2004–2026, 4,656 days):</strong> <code>Rotfeld_1967_Corr</code> reaches <strong>1.065 Gross Sharpe</strong> (#1 of 9 estimators) and <strong>0.734 Net Sharpe</strong> (10 bps), beating Ledoit–Wolf Linear on OOS vol (<em>p</em>=4.85&times;10<sup>&minus;11</sup>) and QIS 2022 (+6.7% Net Sharpe).</li>
+              <li><strong>KF 49 Industries (<em>d</em>=49, <em>T</em>=63, 26 yrs):</strong> Beats both Ledoit–Wolf Linear and QIS on Gross Sharpe (0.635 vs 0.567/0.565), Net Sharpe (0.419 vs 0.355/0.361, +16.1%), and Max DD (-44.14% vs -45.01%/-45.95%).</li>
+              <li><strong>Rotfeld-QIS Hybrid:</strong> Achieves the lowest monthly turnover (<code>2.526</code>) alongside 0.724 Net Sharpe.</li>
+            </ul>
+            <div class="callout callout-warn" style="margin:0;">
+              <strong class="label">CORAL Boundary</strong>
+              POET (2013) retains a slight raw OOS volatility edge on KF 100 (11.135% vs 11.290%), while Rotfeld-Corr leads Gross/Net Sharpe and Rotfeld-QIS minimizes turnover.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Multi-Adapter AI LoRA Spectral Certificates</h3>
+            <p>
+              Rotfeld Eq.&nbsp;(2) subadditivity for the rational kernel <code>f_&mu;(x) = x / (1 + &mu;x)</code> and
+              Fredholm determinant factors <code>1 + &mu;(a+b) &le; (1 + &mu;a)(1 + &mu;b)</code> yields exact
+              non-convex perturbation certificates for sums of low-rank neural adapters.
+            </p>
+            <ul style="margin:0 0 12px 18px;color:var(--ink-2);font-size:0.9rem;">
+              <li><strong>Analytical Certificates (2,000 random rank-8 merges):</strong> <strong>0 / 2,000 violations</strong> across <em>K</em>&nbsp;&isin;&nbsp;{2, 4, 8, 16}; <strong>4.77&times; tighter</strong> (<em>K</em>=2), <strong>3.37&times;</strong> (<em>K</em>=4), <strong>2.39&times;</strong> (<em>K</em>=8), and <strong>1.69&times;</strong> (<em>K</em>=16) than classical Ky Fan / nuclear norm bounds.</li>
+              <li><strong>Multi-Task Merging (Digits, <em>K</em>=5 disjoint rank-4 adapters, 20 seeds):</strong> Best calibrated NLL (<code>0.4750</code>), beating SVD-Nuclear (<code>0.5904</code>, <em>p</em>=9.5&times;10<sup>&minus;7</sup>), DARE-TIES ICML 2024 (<code>0.7413</code>), and TIES NeurIPS 2023 (<code>0.5237</code>; Acc 87.70% vs 84.48%).</li>
+            </ul>
+            <div class="callout callout-warn" style="margin:0;">
+              <strong class="label">CORAL Boundary</strong>
+              Under extreme pure white-noise distractor flooding (3 pure-noise adapters), convex SVD-Nuclear (84.35%) outperforms concave Rotfeld_GD (73.20%) because convex shrinkage attenuates residual top-spike noise.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tear-Sheet 2: Ermoliev 1984 -->
+    <section class="section section-alt" id="ermoliev-1984">
+      <div class="container">
+        <span class="eyebrow">Research Tear-Sheet 02 &middot; Kiev / IIASA 1984</span>
+        <h2>Yu.&nbsp;M.&nbsp;Ermoliev &amp; A.&nbsp;A.&nbsp;Gaivoronski (1984): Measure-Space Dual DRO for FRTB &amp; Shift-Robust Conformal Risk</h2>
+        <p class="lead">
+          <strong>Primary Source:</strong> Yu.&nbsp;M.&nbsp;Ermoliev &amp; A.&nbsp;A.&nbsp;Gaivoronski (Kiev / IIASA WP-84-46, 1984),
+          <em>&ldquo;Duality Relations and Numerical Methods for Optimization Problems on the Space of Probability Measures&rdquo;</em>
+          (<code>oa:W2528431991</code>, <code>arXiv=0</code>, 39 years prior to Jin–Ren–Cand&egrave;s 2023).
+        </p>
+
+        <div class="grid-3" style="margin-top:22px;">
+          <div class="card">
+            <span class="badge badge-crimson" style="align-self:flex-start;margin-bottom:10px;">Basel III FRTB CVaR<sub>97.5</sub></span>
+            <h3>36-Year Real US Market Sweep</h3>
+            <p>
+              Across 415 rolling quarters (132 crisis quarters, 1992–2026) with strictly lagged CBOE VIX moment caps,
+              Ermoliev (1984) Dual Measure DRO wins #1 FRTB asymmetric loss (<code>6.451%</code>), beating Wasserstein
+              DRO (+33.4%, <em>p</em>=3.05&times;10<sup>&minus;43</sup>), Delage–Ye (+12.3%, <em>p</em>=4.21&times;10<sup>&minus;31</sup>,
+              saving 30.2% capital), and Jin–Ren–Cand&egrave;s 2023 (<em>p</em>=1.34&times;10<sup>&minus;5</sup>) at identical 90.91% crisis coverage.
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="badge badge-emerald" style="align-self:flex-start;margin-bottom:10px;">Causal ITE Sensitivity</span>
+            <h3>Strictly Tighter Than Pure &Gamma;-DRO</h3>
+            <p>
+              Directly head-to-head against Jin, Ren &amp; Cand&egrave;s (<em>PNAS</em> 2023) Marginal Sensitivity Model
+              ITE using zero extra data (observed covariate balance only): cuts counterfactual risk bounds by
+              <strong>-13.5%</strong> (&Gamma;=3) to <strong>-24.3%</strong> (&Gamma;=5, 100% win rate, <em>p</em>=8.1&times;10<sup>&minus;12</sup>)
+              and narrows conformal intervals by <strong>-12.0%</strong> (-29.2% with negative-control proxies).
+            </p>
+          </div>
+
+          <div class="card">
+            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Conformal Risk Control</span>
+            <h3>Covariate Shift + Confounding</h3>
+            <p>
+              Across 3 real ML datasets under simultaneous covariate shift and unobserved confounding (&Gamma;=4):
+              unweighted CRC (ICLR 2024) and Tibshirani Weighted CP (2019) collapse (2.5%–65% valid), while Ermoliev
+              (1984) Propensity-Stratified DRO holds 92.5%–100% valid risk control and tightens thresholds by -13.9%
+              vs Jin–Ren–Cand&egrave;s 2023 (<em>p</em>=2.77&times;10<sup>&minus;6</sup> on clinical shift).
+            </p>
+          </div>
+        </div>
+
+        <div class="callout callout-emerald" style="margin-top:20px;">
+          <strong class="label">Primary-Source Audit</strong>
+          Verbatim corpus audit of 30 landmark papers by Emmanuel Cand&egrave;s (985 pages, 2,502,858 characters) and
+          <code>arXiv:2111.12161</code> (118,852 characters) records 0 citations to Ermoliev, Gaivoronski, or Rotfeld
+          (while citing Vovk 150&times; and Gammerman 49&times;). Full archival audit published at
+          <a href="https://hiddenrussianmath.com/candes-citation-audit" target="_blank" rel="noopener">hiddenrussianmath.com/candes-citation-audit</a>.
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Pillar 3: Monograph & RobLev-Fin -->
+    <section class="section" id="monograph">
+      <div class="container">
+        <span class="eyebrow">Research Pillar 03 &middot; Flagship Monograph &amp; 160-Asset Fair Fight</span>
+        <h2><em>Conformal Prediction for Finance</em> &amp; <code>RobLev-Fin v2</code></h2>
+        <p class="lead">
+          Ten chapters and nine appendices (303 designed pages) establishing the Three-Layer Evaluation Model, the
+          <code>G1–G5</code> Guarantee Taxonomy, the Five-Rung Claim Ladder, and a leakage-safe Fair Fight protocol
+          across volatility, VaR/ES, regulated credit (IFRS&nbsp;9 / CECL / EBA MoC / SR&nbsp;26-2), sizing, and sequential monitoring.
+        </p>
+
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card">
+            <h3><code>RobLev-Fin v2</code>: Zero-MLE Conformal Risk Engine</h3>
+            <p>
+              Combines a 5-scale rough-volatility power-law HAR scale, causal Garman–Klass / Parkinson / Yang–Zhang
+              intraday range with Close-Location-Value (CLV) panic amplification, a pure 1,500-bar empirical conformal
+              residual pool, and lag-weighted Volatility-Pattern kNN—with zero GARCH MLE optimization failures.
+            </p>
+            <ul style="margin:0 0 12px 18px;color:var(--ink-2);font-size:0.9rem;">
+              <li><strong>25-Asset Sealed Lockbox (2021–2026):</strong> 0.6213 GM WIS, 16–0 DM wins vs <code>GJR_GARCH_t</code>, 25/25 Christoffersen independence, 2.47% realised 2.5% VaR, lowest joint FZ<sub>0</sub> (1.206 / 1.459). Strict close-only <code>FIN_G2_close_apex</code> also beats GJR-<em>t</em> (10–1 DM).</li>
+              <li><strong>160-Asset 19-Year Study (735,050 asset-days):</strong> 121–0 BH-FDR DM wins vs rescaled <code>GJR_GARCH_t</code>, #1 GM WIS (0.7790) &amp; MCS (<em>p</em>=1.000) on all 144 exchange-traded &amp; crypto assets, #1 joint FZ<sub>0</sub> in 2008–2009 GFC (1.65) and 2020 COVID (2.46).</li>
+              <li><strong>Strictly Embargoed Weekly (<em>h</em>=5d) Risk:</strong> Cuts 5-day FZ<sub>0</sub> by 5.3% vs RiskMetrics (2.250 vs 2.375) and 8.7% vs unscaled <code>ConformalNaive</code> (138/160 vs 48/160 independence).</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h3>M6 100-Asset Proof of &ldquo;Calibration Is Not Alpha&rdquo;</h3>
+            <p>
+              Pairing <code>RobLev_Fin_v2</code> marginals with a strictly causal shrunk Student-<em>t</em> copula
+              (2-day timezone-lag blend + analytical 20-day rough-HAR term structure) illustrates the exact boundary
+              between Rung&nbsp;4 forecasting and Rung&nbsp;5 capital allocation:
+            </p>
+            <ul style="margin:0 0 12px 18px;color:var(--ink-2);font-size:0.9rem;">
+              <li><strong>Rung 4 (Probabilistic Forecasting):</strong> Achieved <strong>0.15602 RPS (#1 / 163 competing teams)</strong> across all 12 official M6 rounds (2022–2023), ahead of the #1 human team (0.15645) and <code>GJR_GARCH_t</code> with identical copula (0.15674).</li>
+              <li><strong>Rung 5 (Capital Allocation):</strong> In 2022's simultaneous bond-and-equity selloff, risk-only minimum-variance and 60-day TSMOM portfolios built on the exact same #1 risk engine trailed equal weight—confirming that a better risk denominator does not create a positive return numerator.</li>
+              <li><strong>Failure Archive &amp; Vendor Data Trap:</strong> Forensic slicing caught a Yahoo Finance 24/5 FX OHLC timestamp artifact inducing spurious <code>corr(CLV[t-1], r[t]) = -0.7087</code> on EURUSD; CLV was permanently banned from directional Pattern-kNN matching.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research Pillar 4: VIX & Closing the Conformal Information Gap -->
+    <section class="section section-alt" id="vix-and-theory">
+      <div class="container">
+        <span class="eyebrow">Research Pillar 04 &middot; Volatility &amp; Scoring Theory</span>
+        <h2>VIX Extrapolation Cliffs &amp; Closing the &ldquo;Conformal Information Gap&rdquo;</h2>
+        <div class="grid-2" style="margin-top:20px;">
+          <div class="card">
+            <h3>VIX Re-Evaluation &amp; <code>ConformalHAR-X</code></h3>
+            <p>
+              Re-evaluating the official 18-model, 159-predictor VIX benchmark (Dudek et al. 2026; 1,318 strictly causal
+              OOS days, 2020–2025) proves Proposition&nbsp;1 (the <strong>Decile-10 Tree Extrapolation Cliff</strong>):
+              convex-hull-bounded trees trained in raw level-space cannot extrapolate above pre-2020 maxima (40.74)
+              during March 2020 (82.69). Log-difference reparameterization with Duan smearing cuts tree MSE by -83.9%,
+              while closed-form <code>ConformalHAR-X-Recency</code> wins daily MSE (<code>4.4684</code>, 0.38s CPU)
+              and <code>ConformalHAR-X-RegimeDamped</code> wins weekly <em>H</em>=5 MSE (<code>17.3368</code>).
+            </p>
+          </div>
+          <div class="card">
+            <h3>Normalized Conformal Predictive Systems &amp; Proper Scores</h3>
+            <p>
+              Proves two formal results refuting single-shape critiques of conformal prediction:
+              (1) replacing unnormalized residuals with locally volatility-normalized scores <code>Z = (Y - &mu;(X)) / &sigma;(X)</code>
+              collapses the residual information gap to <code>I(Z; X) = 0</code> on location-scale heteroscedastic
+              processes while strictly dominating misspecified parametric densities by <code>KL(p_Z || h_param)</code>;
+              (2) via the Br&ouml;cker–Gneiting decomposition, conformal recalibration strictly improves proper WIS and
+              CRPS whenever base models are miscalibrated.
+            </p>
+            <div class="card-foot">
+              <span class="muted">Full empirical tables on sister portal</span>
+              <a href="https://conformalprediction.com/guides/conformal-information-gap/" target="_blank" rel="noopener">Read Technical Counter-Guide &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <div class="disclaimer">
+          <strong>Quantitative Research Disclaimer:</strong> All historical backtests, empirical benchmarks, and proofs
+          are quantitative research for institutional and educational review—not personalized investment, trading,
+          legal, or regulatory advice.
+        </div>
+        <div>Copyright &copy; 2026 Valery Manokhin. All rights reserved. &middot; <a href="/">conformalquant.com</a> &middot; <a href="/privacy">Privacy</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+  <script src="/assets/analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ConformalQuant — Formally Verified Quantitative Finance &amp; Distribution-Free Risk Control</title>
+  <meta name="description" content="Institutional quantitative finance powered by distribution-free conformal risk control, non-convex spectral portfolio geometry (Rotfeld 1967), measure-space DRO (Ermoliev 1984), and machine-checked Lean 4.35.0 proofs." />
+  <meta name="author" content="Valery Manokhin, PhD, MBA, CQF" />
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://conformalquant.com/" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="ConformalQuant RSS" href="/rss.xml" />
+  <link rel="alternate" type="text/plain" title="LLMs Summary Index" href="/llms.txt" />
+  <link rel="alternate" type="text/plain" title="LLMs Complete Index" href="/llms-full.txt" />
+  <meta name="theme-color" content="#0B111B" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ConformalQuant" />
+  <meta property="og:title" content="ConformalQuant — Formally Verified Quantitative Finance" />
+  <meta property="og:description" content="Deterministic quant math, machine-checked in Lean 4.35.0, distribution-free under regime shift. Verified across 19–36 years of official market data." />
+  <meta property="og:url" content="https://conformalquant.com/" />
+  <meta property="og:image" content="https://conformalquant.com/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@predict_addict" />
+  <meta name="twitter:image" content="https://conformalquant.com/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,600;0,8..60,700;1,8..60,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "ConformalQuant",
+    "url": "https://conformalquant.com/",
+    "description": "Institutional quantitative finance, distribution-free conformal risk control, non-convex spectral portfolio geometry, and Lean 4.35.0 formally verified quantitative tooling.",
+    "author": {
+      "@type": "Person",
+      "@id": "https://valeriy.ai/#person",
+      "name": "Valery Manokhin",
+      "honorificSuffix": "PhD, MBA, CQF",
+      "url": "https://valeriy.ai/",
+      "sameAs": [
+        "https://orcid.org/0000-0003-4040-554X",
+        "https://scholar.google.com/citations?user=e_AaIGYAAAAJ",
+        "https://www.linkedin.com/in/vmanokhin/",
+        "https://x.com/predict_addict",
+        "https://github.com/valeman",
+        "https://valeman.substack.com/",
+        "https://valeman.medium.com",
+        "https://www.youtube.com/@valeman_1"
+      ]
+    },
+    "copyrightHolder": {
+      "@type": "Person",
+      "name": "Valery Manokhin"
+    },
+    "copyrightYear": 2026
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand" aria-label="ConformalQuant Home">
+        <span class="brand-mark">CQ</span>
+        <span>
+          <span class="brand-name">ConformalQuant</span>
+          <span class="brand-sub">Verified Quant Research</span>
+        </span>
+      </a>
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="/" class="active">Overview</a>
+        <a href="/guides">Guides</a>
+        <a href="/research">Research</a>
+        <a href="/lean4-proofs">Lean 4 Proofs</a>
+        <a href="/mcp-and-sdk">MCP &amp; SDK</a>
+        <a href="/institutional">Institutional</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle">DARK</button>
+        <a href="/assets/institutional_brief_rotfeld_ermoliev.pdf" class="btn btn-primary btn-sm" target="_blank" rel="noopener">1-Page Brief (PDF)</a>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links">MENU</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Institutional Quantitative Research &amp; Formal Verification</span>
+          <h1>Deterministic Quant Math. Machine-Checked in Lean&nbsp;4. Distribution-Free Under Shift.</h1>
+          <p class="lead">
+            ConformalQuant unifies formally verified mathematical breakthroughs—non-convex spectral portfolio geometry
+            (S.&nbsp;Yu.&nbsp;Rotfeld, Leningrad&nbsp;1967), measure-space dual DRO (Yu.&nbsp;M.&nbsp;Ermoliev &amp; A.&nbsp;A.&nbsp;Gaivoronski, Kiev&nbsp;1984),
+            and distribution-free conformal risk engines (<code>RobLev-Fin</code>, <code>ConformalHAR-X</code>, <code>Venn-Abers</code>)—into
+            zero-hallucination deterministic tooling verified across 19–36&nbsp;years of real market data.
+          </p>
+          <blockquote class="thesis-box">
+            &ldquo;Calibration is not alpha. It is the discipline that tells you what a forecast can support.&rdquo;
+            <cite>Governing Thesis &middot; Conformal Prediction for Finance (Valery Manokhin, PhD, MBA, CQF)</cite>
+          </blockquote>
+          <div class="hero-actions">
+            <a href="/research" class="btn btn-primary">Explore Research Tear-Sheets</a>
+            <a href="/lean4-proofs" class="btn btn-secondary">Inspect 10/10 Lean 4 Proofs</a>
+            <a href="/mcp-and-sdk" class="btn btn-secondary">Quant MCP &amp; Python SDK</a>
+          </div>
+        </div>
+
+        <aside class="ledger-panel" aria-label="Verification Ledger">
+          <div class="ledger-head">
+            <span>Reproducible Verification Ledger</span>
+            <span class="status-dot">KERNEL CHECKED</span>
+          </div>
+          <div class="kpi-stack">
+            <div class="kpi-cell">
+              <span class="kpi-val">10 / 10</span>
+              <span class="kpi-lbl">Lean 4.35.0 theorems verified (0 <code>sorry</code>, 0 warnings)</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-val">1.108</span>
+              <span class="kpi-lbl">#1 Gross Sharpe (0.749 Net) &middot; KF 100 Portfolios (2004–2026)</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-val">6.451%</span>
+              <span class="kpi-lbl">#1 FRTB CVaR<sub>97.5</sub> Loss &middot; 415 Quarters / 132 Crisis Qtrs</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-val">121–0</span>
+              <span class="kpi-lbl">BH-FDR DM wins vs GJR-GARCH-<em>t</em> (160 assets, 735k days)</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-val">#1 / 163</span>
+              <span class="kpi-lbl">M6 100-Asset Probabilistic RPS (<code>0.15602</code>, zero leakage)</span>
+            </div>
+            <div class="kpi-cell">
+              <span class="kpi-val">4.4684</span>
+              <span class="kpi-lbl">#1 Daily VIX MSE (<code>ConformalHAR-X</code>, 1,318 OOS days)</span>
+            </div>
+          </div>
+          <div class="badge-row">
+            <span class="badge badge-emerald">0 / 735,050 Quantile Inversions</span>
+            <span class="badge">Scale Equivariance 1.11e-16</span>
+            <span class="badge badge-crimson">Zero Lookahead</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section" id="benchmarks">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Reproducible Out-of-Sample Evidence</span>
+            <h2>Verified Performance Matrix</h2>
+            <p class="muted" style="margin:0;max-width:68ch;">
+              Every figure below is computed strictly causally on official historical datasets with zero lookahead,
+              full transaction costs where applicable, and CORAL zero-flattering disclosure of boundary regimes.
+            </p>
+          </div>
+          <a href="/assets/institutional_brief_rotfeld_ermoliev.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">Download 1-Page Executive Brief (PDF)</a>
+        </div>
+
+        <div data-tab-group>
+          <div class="tabs" role="tablist" aria-label="Benchmark Suites">
+            <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="fused">1. Fused Rotfeld + Ermoliev (KF 100)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="frtb">2. Basel III FRTB CVaR<sub>97.5</sub> (36 Years)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="jfds">3. 160-Asset Fair Fight (RobLev-Fin)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="etf-vix">4. 20-Year ETFs &amp; VIX (ConformalHAR-X)</button>
+          </div>
+
+          <!-- Tab 1: Fused Rotfeld + Ermoliev -->
+          <div class="tab-panel active" data-panel="fused">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Strategy (Official Kenneth French 100 Portfolios + CBOE VIX, 2004–2026)</th>
+                    <th class="num">Ann. Vol (%)</th>
+                    <th class="num">Gross Sharpe</th>
+                    <th class="num">Net Sharpe (10 bps)</th>
+                    <th class="num">Max DD (%)</th>
+                    <th class="num">Calmar</th>
+                    <th class="num">Daily CVaR<sub>97.5</sub></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Equal Weight (1/<em>N</em>)</td>
+                    <td class="num">20.32</td>
+                    <td class="num">0.658</td>
+                    <td class="num">0.658</td>
+                    <td class="num">-41.82</td>
+                    <td class="num">0.320</td>
+                    <td class="num">3.662%</td>
+                  </tr>
+                  <tr>
+                    <td>Ledoit–Wolf (2004) Linear Shrinkage</td>
+                    <td class="num">11.52</td>
+                    <td class="num">0.961</td>
+                    <td class="num">0.539</td>
+                    <td class="num">-32.20</td>
+                    <td class="num">0.344</td>
+                    <td class="num">2.087%</td>
+                  </tr>
+                  <tr>
+                    <td>POET (Fan–Liao–Mincheva 2013)</td>
+                    <td class="num">11.14</td>
+                    <td class="num">0.977</td>
+                    <td class="num">0.650</td>
+                    <td class="num">-29.75</td>
+                    <td class="num">0.366</td>
+                    <td class="num">2.132%</td>
+                  </tr>
+                  <tr>
+                    <td>Ledoit–Wolf (2022) Analytical QIS</td>
+                    <td class="num">11.24</td>
+                    <td class="num">0.961</td>
+                    <td class="num">0.688</td>
+                    <td class="num">-28.79</td>
+                    <td class="num">0.375</td>
+                    <td class="num">2.113%</td>
+                  </tr>
+                  <tr>
+                    <td>Rotfeld (1967) Corr-Schatten (<em>p</em>=0.5)</td>
+                    <td class="num">11.29</td>
+                    <td class="num">1.065</td>
+                    <td class="num">0.734</td>
+                    <td class="num">-31.32</td>
+                    <td class="num">0.384</td>
+                    <td class="num">2.081%</td>
+                  </tr>
+                  <tr>
+                    <td>Fused Rotfeld (1967) + Pure &Gamma;-DRO (JRC 2023)</td>
+                    <td class="num">9.15</td>
+                    <td class="num">1.095</td>
+                    <td class="num">0.737</td>
+                    <td class="num">-24.12</td>
+                    <td class="num">0.415</td>
+                    <td class="num">1.725%</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>Fused Rotfeld (1967) + Ermoliev (1984) VIX-Cap DRO</td>
+                    <td class="num">9.16</td>
+                    <td class="num">1.108 (#1)</td>
+                    <td class="num">0.749 (#1)</td>
+                    <td class="num">-24.12 (#1)</td>
+                    <td class="num">0.421 (#1)</td>
+                    <td class="num">1.725% (#1)</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="table-note">
+                <strong>Protocol:</strong> Official Kenneth French 100 Size&times;BM Portfolios (<em>d</em>=100, <em>T</em>=126 rolling window, 4,656 daily trading days, 222 monthly rebalances, 2004–2026) + strictly lagged CBOE VIX. Rotfeld-Corr beats Ledoit–Wolf Linear on OOS volatility at <em>p</em>&nbsp;=&nbsp;4.85&times;10<sup>&minus;11</sup>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 2: Basel III FRTB CVaR_97.5 -->
+          <div class="tab-panel" data-panel="frtb">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Method (Basel III FRTB CVaR<sub>97.5</sub>, &Gamma;=8.0, 1992–2026, 415 Quarters)</th>
+                    <th class="num">All Cov (%)</th>
+                    <th class="num">Crisis Cov (%)</th>
+                    <th class="num">Mean Capital (%)</th>
+                    <th class="num">Shortfall (bps)</th>
+                    <th class="num">FRTB Loss (%)</th>
+                    <th class="num">RMSE (%)</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Empirical Historical CVaR</td>
+                    <td class="num">68.43</td>
+                    <td class="num">61.36</td>
+                    <td class="num">3.036</td>
+                    <td class="num">38.40</td>
+                    <td class="num">6.877</td>
+                    <td class="num">1.792</td>
+                  </tr>
+                  <tr>
+                    <td>Wasserstein W1 DRO (Mohajerin Esfahani–Kuhn 2018)</td>
+                    <td class="num">99.28</td>
+                    <td class="num">98.48</td>
+                    <td class="num">9.485</td>
+                    <td class="num">1.98</td>
+                    <td class="num">9.683</td>
+                    <td class="num">7.861</td>
+                  </tr>
+                  <tr>
+                    <td>Delage–Ye Moment DRO (2010)</td>
+                    <td class="num">96.63</td>
+                    <td class="num">94.70</td>
+                    <td class="num">6.657</td>
+                    <td class="num">6.95</td>
+                    <td class="num">7.352</td>
+                    <td class="num">5.093</td>
+                  </tr>
+                  <tr>
+                    <td>Pure &Gamma;-DRO (Jin–Ren–Cand&egrave;s 2023)</td>
+                    <td class="num">91.57</td>
+                    <td class="num">90.91</td>
+                    <td class="num">4.703</td>
+                    <td class="num">18.05</td>
+                    <td class="num">6.508</td>
+                    <td class="num">3.330</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>Ermoliev (1984) VIX-Cap Dual Measure DRO</td>
+                    <td class="num">91.57</td>
+                    <td class="num">90.91</td>
+                    <td class="num">4.646</td>
+                    <td class="num">18.05</td>
+                    <td class="num">6.451 (#1)</td>
+                    <td class="num">3.242</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="table-note">
+                <strong>Unanimous Sweep across 132 crisis quarters</strong> (1998 LTCM, 2000 Dot-Com, 2008 GFC, 2011 Euro, 2018 Volmageddon, 2020 COVID, 2022 Rate Shock): Beats Wasserstein DRO by +33.38% (<em>p</em>=3.05&times;10<sup>&minus;43</sup>), Delage–Ye by +12.25% (<em>p</em>=4.21&times;10<sup>&minus;31</sup>, saving 30.2% capital), and strictly dominates Jin–Ren–Cand&egrave;s (2023) on both CVaR<sub>97.5</sub> (<em>p</em>=1.34&times;10<sup>&minus;5</sup>) and CVaR<sub>95</sub> (<em>p</em>=1.94&times;10<sup>&minus;9</sup>) with zero loss in crisis coverage.
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: 160-Asset JFDS Fair Fight -->
+          <div class="tab-panel" data-panel="jfds">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Model (160 Global Assets, 2008–2026, 735,050 OOS Asset-Days)</th>
+                    <th class="num">GM<sub>144</sub> WIS</th>
+                    <th class="num">GM<sub>160</sub> WIS</th>
+                    <th class="num">Med. Rank</th>
+                    <th class="num">FZ<sub>0</sub> (2.5%)</th>
+                    <th class="num">Cov95</th>
+                    <th class="num">MCS<sub>144</sub></th>
+                    <th class="num">ms / 1k</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr class="row-highlight">
+                    <td>RobLev_Fin_v2 (Zero-MLE OHLC Conformal + Pattern-kNN)</td>
+                    <td class="num">0.7790 (#1)</td>
+                    <td class="num">0.7125</td>
+                    <td class="num">2.0 (#1)</td>
+                    <td class="num">1.343</td>
+                    <td class="num">0.945</td>
+                    <td class="num">1.000 (#1)</td>
+                    <td class="num">3,361</td>
+                  </tr>
+                  <tr>
+                    <td>RobLev_Fin_v2_ACI (Outer-Tail Gentle ACI)</td>
+                    <td class="num">0.7796</td>
+                    <td class="num">0.7131</td>
+                    <td class="num">4.0</td>
+                    <td class="num">1.355</td>
+                    <td class="num">0.950</td>
+                    <td class="num">0.076</td>
+                    <td class="num">3,945</td>
+                  </tr>
+                  <tr>
+                    <td>HAR_Range_t (OHLC Parametric MLE Referee Control)</td>
+                    <td class="num">0.7796</td>
+                    <td class="num">0.7110</td>
+                    <td class="num">3.0</td>
+                    <td class="num">1.328</td>
+                    <td class="num">0.950</td>
+                    <td class="num">0.426</td>
+                    <td class="num">10,144</td>
+                  </tr>
+                  <tr>
+                    <td>GJR_GARCH_t (Rescaled Rolling MLE)</td>
+                    <td class="num">0.7828</td>
+                    <td class="num">0.7167</td>
+                    <td class="num">6.0</td>
+                    <td class="num">1.383</td>
+                    <td class="num">0.949</td>
+                    <td class="num">0.000</td>
+                    <td class="num">16,351</td>
+                  </tr>
+                  <tr>
+                    <td>EVT_GPD_GJR (Rescaled McNeil–Frey POT)</td>
+                    <td class="num">0.7837</td>
+                    <td class="num">0.7175</td>
+                    <td class="num">7.0</td>
+                    <td class="num">1.378</td>
+                    <td class="num">0.950</td>
+                    <td class="num">0.000</td>
+                    <td class="num">24,408</td>
+                  </tr>
+                  <tr>
+                    <td>RiskMetrics EWMA-N (&lambda;=0.94)</td>
+                    <td class="num">0.7882</td>
+                    <td class="num">0.7213</td>
+                    <td class="num">10.0</td>
+                    <td class="num">1.441</td>
+                    <td class="num">0.938</td>
+                    <td class="num">0.000</td>
+                    <td class="num">19</td>
+                  </tr>
+                  <tr>
+                    <td>Historical_Sim_250 (Rolling 250d)</td>
+                    <td class="num">0.8030</td>
+                    <td class="num">0.7345</td>
+                    <td class="num">13.0</td>
+                    <td class="num">1.544</td>
+                    <td class="num">0.938</td>
+                    <td class="num">0.000</td>
+                    <td class="num">749</td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="table-note">
+                <strong>Fair Fight Integrity:</strong> Frozen <code>RobLev_Fin_v2</code> attains 121–0 BH-FDR DM wins vs rescaled <code>GJR_GARCH_t</code> (4.9&times; faster), 160–0 vs <code>ConformalNaive</code>, 0 / 735,050 pre-sort quantile inversions, &lt;0.10% hyperparameter sensitivity, and #1 MCS (<em>p</em>=1.000) across all 144 exchange-traded &amp; crypto assets. On the 100-asset M6 competition, <code>RobLev_Fin_v2</code> + causal 2d-TZ Student-<em>t</em> copula achieved <strong>0.15602 RPS (#1 / 163 teams)</strong>.
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: 20-Year ETFs & VIX -->
+          <div class="tab-panel" data-panel="etf-vix">
+            <div class="grid-2">
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>21 Liquid ETFs + SHY (2007–2026, 4,830d, 5 bps)</th>
+                      <th class="num">Ann. Vol</th>
+                      <th class="num">Net Sharpe</th>
+                      <th class="num">Max DD</th>
+                      <th class="num">CVaR<sub>97.5</sub></th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>SPY Buy &amp; Hold</td>
+                      <td class="num">19.78%</td>
+                      <td class="num">0.598</td>
+                      <td class="num">-55.15%</td>
+                      <td class="num">3.924%</td>
+                    </tr>
+                    <tr>
+                      <td>Classic 60/40</td>
+                      <td class="num">11.37%</td>
+                      <td class="num">0.738</td>
+                      <td class="num">-31.39%</td>
+                      <td class="num">2.200%</td>
+                    </tr>
+                    <tr>
+                      <td>Ledoit–Wolf (2022) QIS LO</td>
+                      <td class="num">6.32%</td>
+                      <td class="num">0.771</td>
+                      <td class="num">-18.70%</td>
+                      <td class="num">1.194%</td>
+                    </tr>
+                    <tr class="row-highlight">
+                      <td>Rotfeld (1967) Corr LO</td>
+                      <td class="num">6.31%</td>
+                      <td class="num">0.777</td>
+                      <td class="num">-18.31%</td>
+                      <td class="num">1.193%</td>
+                    </tr>
+                    <tr>
+                      <td>Ledoit–Wolf (2004) Linear LO</td>
+                      <td class="num">6.35%</td>
+                      <td class="num">0.793</td>
+                      <td class="num">-18.39%</td>
+                      <td class="num">1.201%</td>
+                    </tr>
+                    <tr>
+                      <td>Fused Rotfeld-67 + Ermoliev-84 + SHY</td>
+                      <td class="num">5.44%</td>
+                      <td class="num">0.756</td>
+                      <td class="num">-20.58%</td>
+                      <td class="num">1.038%</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="table-note">
+                  <strong>CORAL Disclosure:</strong> <code>Rotfeld_1967_Corr_LO</code> dominates Ledoit–Wolf QIS (2022) on every metric; <code>LedoitWolf_2004_LO</code> edges raw Net Sharpe on this 21-ETF long-only panel, while the SHY overlay cuts vol to 5.44% and daily CVaR<sub>97.5</sub> to 1.038% (with 2022 Treasury drawdown affecting bond sleeves).
+                </div>
+              </div>
+
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>CBOE VIX Daily Forecast (1,318 OOS Days, 2020–2025)</th>
+                      <th class="num">Daily MSE</th>
+                      <th class="num">vs Best ML (5.40)</th>
+                      <th class="num">Note</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr class="row-highlight">
+                      <td>ConformalHAR-X-Recency (10 predictors)</td>
+                      <td class="num">4.4684 (#1)</td>
+                      <td class="num">-17.3%</td>
+                      <td class="num">0.38s CPU</td>
+                    </tr>
+                    <tr>
+                      <td>ConformalAutoForecast (univariate ln VIX)</td>
+                      <td class="num">4.5743</td>
+                      <td class="num">-15.3%</td>
+                      <td class="num">#1 WIS 0.5599</td>
+                    </tr>
+                    <tr>
+                      <td>ConformalAutoARIMA (univariate ln VIX)</td>
+                      <td class="num">4.6242</td>
+                      <td class="num">-14.4%</td>
+                      <td class="num">#1 IS<sub>95</sub> 10.39</td>
+                    </tr>
+                    <tr>
+                      <td>Naive Random-Walk Persistence</td>
+                      <td class="num">4.8163</td>
+                      <td class="num">-10.8%</td>
+                      <td class="num">Zero params</td>
+                    </tr>
+                    <tr>
+                      <td>Published Top-5 Pruned ML (Dudek et al. 2026)</td>
+                      <td class="num">4.9700</td>
+                      <td class="num">-8.0%</td>
+                      <td class="num">Point-only</td>
+                    </tr>
+                    <tr>
+                      <td>Level-Space HistGBDT-159 (Extrapolation Cliff)</td>
+                      <td class="num">32.8800</td>
+                      <td class="num">+508.9%</td>
+                      <td class="num">Log-&Delta; cuts -83.9%</td>
+                    </tr>
+                  </tbody>
+                </table>
+                <div class="table-note">
+                  <strong>Exact RepOD Replication (<code>doi:10.18150/LF0FUW</code>):</strong> Proves the Decile-10 Tree Extrapolation Cliff during March 2020 (VIX 82.69 vs train max 40.74). Weekly <em>H</em>=5 leader: <code>ConformalHAR-X-RegimeDamped</code> (MSE 17.3368, MCS 1.000).
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Epistemic Discipline</span>
+            <h2>The Five-Rung Claim Ladder</h2>
+            <p class="muted" style="margin:0;max-width:72ch;">
+              Adopted directly from <em>Conformal Prediction for Finance</em>. Every model, paper, and MCP tool at
+              ConformalQuant declares the exact rung its evidence reaches—never conflating marginal coverage with
+              conditional tail safety or trading alpha.
+            </p>
+          </div>
+          <a href="/research#monograph" class="btn btn-secondary btn-sm">Read Monograph Architecture</a>
+        </div>
+
+        <div class="ladder-list">
+          <div class="ladder-step">
+            <span class="ladder-num">Rung 1 &middot; G1</span>
+            <h4>Exact Finite-Sample Validity</h4>
+            <p>Exchangeable split conformal rank bound <code>&lceil;(n+1)(1-&alpha;)&rceil;</code>. Exact, narrow domain—never quoted blindly over chronological returns.</p>
+          </div>
+          <div class="ladder-step">
+            <span class="ladder-num">Rung 2 &middot; G2 / G3</span>
+            <h4>Dependence &amp; Shift Bounds</h4>
+            <p>Explicit non-exchangeable TV discrepancy bounds, Measure-DRO weak duality (Ermoliev 1984), or ACI long-run time-average control.</p>
+          </div>
+          <div class="ladder-step">
+            <span class="ladder-num">Rung 3 &middot; G5</span>
+            <h4>Sealed Empirical Calibration</h4>
+            <p>Realised coverage, tail split, Kupiec POF, and Christoffersen exception-independence diagnostics on untouched chronological lockboxes.</p>
+          </div>
+          <div class="ladder-step rung-active">
+            <span class="ladder-num">Rung 4 &middot; Fair Fight</span>
+            <h4>Comparative Proper-Score Value</h4>
+            <p>Beats fitted GJR-GARCH-<em>t</em>, EVT, FHS, CAViaR, and Wasserstein/Delage–Ye DRO on strictly proper WIS, IS<sub>95</sub>, and Fissler–Ziegel FZ<sub>0</sub>.</p>
+          </div>
+          <div class="ladder-step rung-active">
+            <span class="ladder-num">Rung 5 &middot; Capital</span>
+            <h4>Decision &amp; Capital Utility</h4>
+            <p>Net Sharpe, drawdown, Calmar, and capital efficiency after transaction costs, constraints, and ablations—verified separately from coverage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Four Institutional Pillars</span>
+            <h2>Built for Quantitative Risk, Portfolio &amp; Research Desks</h2>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-crimson">Pillar 01 &middot; Research Vault</span>
+              <span class="mono muted" style="font-size:0.75rem;">1967 &middot; 1984 &middot; 2026</span>
+            </div>
+            <h3>Archival Spectral &amp; Measure-DRO Breakthroughs</h3>
+            <p>
+              Deep technical tear-sheets on S.&nbsp;Yu.&nbsp;Rotfeld (Leningrad, 1967) non-convex spectral geometry,
+              Yu.&nbsp;M.&nbsp;Ermoliev &amp; A.&nbsp;A.&nbsp;Gaivoronski (Kiev, 1984) dual measure-space DRO, the
+              160-asset <em>Conformal Prediction for Finance</em> Fair Fight, and VIX conformal forecasting.
+            </p>
+            <div class="card-foot">
+              <span class="muted">Includes 1-Page Executive Brief PDF</span>
+              <a href="/research">Open Research Vault &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-emerald">Pillar 02 &middot; Lean 4.35.0</span>
+              <span class="mono muted" style="font-size:0.75rem;">10 / 10 VERIFIED</span>
+            </div>
+            <h3>Machine-Checked Formal Proof Registry</h3>
+            <p>
+              Every core spectral subadditivity inequality, Weyl triangle certificate, nested ambiguity-set dominance
+              proof, exact integer weak-duality bound, and Lemma&nbsp;1 3-zone water-filling optimality theorem is
+              kernel-verified in pure Lean&nbsp;4 Core with zero <code>sorry</code> and zero custom axioms.
+            </p>
+            <div class="card-foot">
+              <span class="muted"><code>[propext, Quot.sound]</code> only</span>
+              <a href="/lean4-proofs">Inspect Lean 4 Registry &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="badge">Pillar 03 &middot; Deterministic Execution</span>
+              <span class="mono muted" style="font-size:0.75rem;">MCP + NUMPY SDK</span>
+            </div>
+            <h3>Zero-Hallucination Quant MCP &amp; Python SDK</h3>
+            <p>
+              Read-only Model Context Protocol server and pure-NumPy/SciPy estimators so institutional AI agents
+              orchestrate workflows while deterministic math executes covariance shrinkage, FRTB DRO, LoRA bounds,
+              and conformal risk control—returning SHA-256 audit hashes and theorem provenance on every call.
+            </p>
+            <div class="card-foot">
+              <span class="muted">Pure-NumPy / SciPy &middot; Deterministic</span>
+              <a href="/mcp-and-sdk">Explore MCP &amp; SDK &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-amber">Pillar 04 &middot; Advisory</span>
+              <span class="mono muted" style="font-size:0.75rem;">DESK INTEGRATION</span>
+            </div>
+            <h3>Institutional Advisory, Validation &amp; Workshops</h3>
+            <p>
+              Bespoke desk integration, independent model-risk challenger architectures aligned with Basel&nbsp;III FRTB
+              and US interagency SR&nbsp;26-2 outcomes analysis, and executive technical workshops for hedge funds,
+              asset managers, RIAs, and bank market-risk teams.
+            </p>
+            <div class="card-foot">
+              <span class="muted">Direct inquiry via valeriy.ai</span>
+              <a href="/institutional">Institutional Engagement &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="guides-and-books">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Technical Primers &amp; Authored Monographs</span>
+            <h2>Guides, Books &amp; Author Ecosystem</h2>
+            <p class="muted" style="margin:0;max-width:72ch;">
+              Primary-source guides on conformal prediction and quantitative finance alongside authored books and open-source
+              Python libraries by <a href="https://valeriy.ai/" target="_blank" rel="noopener">Valery Manokhin, PhD, MBA, CQF</a>.
+            </p>
+          </div>
+          <a href="/guides" class="btn btn-secondary btn-sm">All Technical Guides &rarr;</a>
+        </div>
+
+        <div class="grid-2" style="margin-bottom:22px;">
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-crimson">Foundational Primer</span>
+              <span class="mono muted" style="font-size:0.74rem;">GUIDE 01</span>
+            </div>
+            <h3><a href="/guides/what-is-conformal-prediction" style="color:inherit;">What Is Conformal Prediction?</a></h3>
+            <p>
+              Vovk–Gammerman–Shafer finite-sample coverage guarantees, exact <code>&lceil;(n+1)(1-&alpha;)&rceil;</code>
+              order statistics, locally normalized scores, CQR, ACI, Venn-Abers, and why conformal calibration strictly
+              improves proper scoring rules (WIS &amp; CRPS).
+            </p>
+            <div class="card-foot">
+              <span class="muted">Python code + FAQ</span>
+              <a href="/guides/what-is-conformal-prediction">Read Guide &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="badge badge-emerald">Quantitative Finance Primer</span>
+              <span class="mono muted" style="font-size:0.74rem;">GUIDE 02</span>
+            </div>
+            <h3><a href="/guides/conformal-prediction-in-finance" style="color:inherit;">Conformal Prediction in Finance</a></h3>
+            <p>
+              Why financial time series break exchangeability, the Three-Layer Model, <code>G1–G5</code> taxonomy,
+              volatility &amp; VIX, FRTB VaR/ES, regulated credit (IFRS&nbsp;9 / CECL / SR&nbsp;26-2), why calibration is
+              not alpha, and 160-asset Fair Fight benchmarks.
+            </p>
+            <div class="card-foot">
+              <span class="muted">Companion to the 303-page book</span>
+              <a href="/guides/conformal-prediction-in-finance">Read Guide &rarr;</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Book</span>
+            <h3><em>Conformal Prediction for Finance</em></h3>
+            <p>What it guarantees, what it doesn&rsquo;t, and what actually works—10 chapters, 9 appendices, <code>RobLev-Fin v2</code>, and 160-asset Fair Fight.</p>
+            <div class="card-foot">
+              <a href="https://valeriy.ai/books/conformal-prediction-for-finance/" target="_blank" rel="noopener">Book Page &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Book</span>
+            <h3><em>Applied Conformal Prediction</em></h3>
+            <p>End-to-end practitioner reference for distribution-free prediction intervals, classification sets, Venn-Abers, and time-series calibration.</p>
+            <div class="card-foot">
+              <a href="https://valeriy.ai/books/applied-conformal-prediction/" target="_blank" rel="noopener">Book Page &rarr;</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <span class="badge" style="align-self:flex-start;margin-bottom:10px;">Books &amp; Profiles</span>
+            <h3>Valery Manokhin, PhD, MBA, CQF</h3>
+            <p>
+              Also author of <a href="https://valeriy.ai/books/probabilistic-forecasting-with-conformal-prediction/" target="_blank" rel="noopener"><em>Probabilistic Forecasting with Conformal Prediction in Python</em></a>
+              and <a href="https://valeriy.ai/books/mastering-modern-time-series-forecasting/" target="_blank" rel="noopener"><em>Mastering Modern Time Series Forecasting</em></a>.
+            </p>
+            <div class="social-links">
+              <a href="https://valeriy.ai/" target="_blank" rel="noopener">valeriy.ai</a>
+              <a href="https://www.linkedin.com/in/vmanokhin/" target="_blank" rel="noopener">LinkedIn</a>
+              <a href="https://x.com/predict_addict" target="_blank" rel="noopener">X / @predict_addict</a>
+              <a href="https://valeman.substack.com/" target="_blank" rel="noopener">Substack</a>
+              <a href="https://valeman.medium.com" target="_blank" rel="noopener">Medium</a>
+              <a href="https://github.com/valeman" target="_blank" rel="noopener">GitHub</a>
+              <a href="https://scholar.google.com/citations?user=e_AaIGYAAAAJ" target="_blank" rel="noopener">Scholar</a>
+              <a href="https://www.amazon.com/stores/Valery-Manokhin-PhD/author/B0H1D4JXC3" target="_blank" rel="noopener">Amazon Books</a>
+              <a href="https://valeman.gumroad.com/?utm_source=conformalquant&amp;utm_medium=author_card&amp;utm_campaign=gumroad" target="_blank" rel="noopener">Gumroad</a>
+            </div>
+          </article>
+        </div>
+
+        <div class="subscribe-card" id="register" style="margin-top:28px;">
+          <div>
+            <span class="eyebrow" style="margin-bottom:8px;">Institutional Email Registration</span>
+            <h3 style="margin-bottom:6px;">Register for Verified Quant Research &amp; Release Briefings</h3>
+            <p class="muted" style="margin:0;font-size:0.9rem;">
+              Receive occasional notifications when new Lean&nbsp;4 formal proofs, archival quant tear-sheets, or
+              deterministic MCP/SDK releases publish. Zero spam; reply unsubscribe at any time.
+            </p>
+          </div>
+          <form class="subscribe-form" data-subscribe-form data-source="home_register" novalidate>
+            <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-field" aria-hidden="true" />
+            <input type="email" name="email" required placeholder="work@institution.com" aria-label="Email address" />
+            <select name="role" aria-label="Role or Desk">
+              <option value="">Role / Desk (optional)</option>
+              <option value="Portfolio Manager / Quant Research">Portfolio Manager / Quant Research</option>
+              <option value="Market Risk / FRTB / Model Validation">Market Risk / FRTB / Model Validation</option>
+              <option value="RIA / Asset Allocator">RIA / Asset Allocator</option>
+              <option value="Academic / Graduate Researcher">Academic / Graduate Researcher</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Register</button>
+            <p class="subscribe-msg" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <h4>ConformalQuant</h4>
+          <p style="margin:0 0 10px;">
+            Institutional quantitative finance, distribution-free conformal risk control, non-convex spectral portfolio
+            geometry, and Lean&nbsp;4.35.0 verified deterministic tooling.
+          </p>
+          <p class="mono" style="margin:0;font-size:0.74rem;">Canonical Portal: conformalquant.com</p>
+        </div>
+        <div class="footer-col">
+          <h4>Portal</h4>
+          <ul>
+            <li><a href="/">Overview &amp; Benchmarks</a></li>
+            <li><a href="/guides">Technical Guides</a></li>
+            <li><a href="/research">Research Vault</a></li>
+            <li><a href="/lean4-proofs">Lean 4.35.0 Proofs</a></li>
+            <li><a href="/mcp-and-sdk">Quant MCP &amp; SDK</a></li>
+            <li><a href="/institutional">Institutional Advisory</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Books &amp; Ecosystem</h4>
+          <ul>
+            <li><a href="https://valeriy.ai/books/conformal-prediction-for-finance/" target="_blank" rel="noopener">Conformal Prediction for Finance</a></li>
+            <li><a href="https://valeriy.ai/books/applied-conformal-prediction/" target="_blank" rel="noopener">Applied Conformal Prediction</a></li>
+            <li><a href="https://valeriy.ai/" target="_blank" rel="noopener">valeriy.ai (Author &amp; Advisory)</a></li>
+            <li><a href="https://conformalbenchmark.org" target="_blank" rel="noopener">conformalbenchmark.org (UCFB)</a></li>
+            <li><a href="https://conformalprediction.com" target="_blank" rel="noopener">conformalprediction.com</a></li>
+            <li><a href="https://hiddenrussianmath.com/candes-citation-audit" target="_blank" rel="noopener">hiddenrussianmath.com</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Social &amp; Standards</h4>
+          <ul>
+            <li><a href="https://www.linkedin.com/in/vmanokhin/" target="_blank" rel="noopener">LinkedIn</a> &middot; <a href="https://x.com/predict_addict" target="_blank" rel="noopener">X (@predict_addict)</a></li>
+            <li><a href="https://valeman.substack.com/" target="_blank" rel="noopener">Substack</a> &middot; <a href="https://valeman.medium.com" target="_blank" rel="noopener">Medium</a> &middot; <a href="https://github.com/valeman" target="_blank" rel="noopener">GitHub</a></li>
+            <li><a href="https://scholar.google.com/citations?user=e_AaIGYAAAAJ" target="_blank" rel="noopener">Google Scholar</a> &middot; <a href="https://www.youtube.com/@valeman_1" target="_blank" rel="noopener">YouTube</a></li>
+            <li><a href="/llms.txt">llms.txt</a> &middot; <a href="/llms-full.txt">llms-full.txt</a> &middot; <a href="/rss.xml">RSS</a></li>
+            <li><a href="/sitemap.xml">sitemap.xml</a> &middot; <a href="/privacy">Privacy</a> &middot; <a href="/privacy" data-open-privacy>Analytics Settings</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="disclaimer">
+          <strong>Quantitative Research Disclaimer:</strong> All historical backtests, empirical benchmarks, statistical
+          procedures, and formal proofs presented on <code>conformalquant.com</code> are published strictly for
+          quantitative research and educational purposes. Nothing on this site constitutes personalized investment,
+          trading, legal, accounting, or regulatory advice, nor a recommendation to buy, sell, size, or hold any
+          financial instrument. Past empirical performance does not guarantee future results.
+        </div>
+        <div>
+          Copyright &copy; 2026 Valery Manokhin. All rights reserved.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/assets/app.js"></script>
+  <script src="/assets/analytics.js" defer></script>
+</body>
+</html>
