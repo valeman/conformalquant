@@ -83,6 +83,7 @@
             <button type="button" class="tab-btn" data-tab="t-cvar"><code>ermoliev_frtb_cvar_dro</code></button>
             <button type="button" class="tab-btn" data-tab="t-crc"><code>ermoliev_conformal_risk_control</code></button>
             <button type="button" class="tab-btn" data-tab="t-lora"><code>rotfeld_lora_certificate</code></button>
+            <button type="button" class="tab-btn" data-tab="t-causal"><code>audit_quant_backtest_causality</code></button>
           </div>
 
           <div class="tab-panel active" data-panel="t-cov">
@@ -216,6 +217,48 @@
       "rotfeld_weyl_triangle_fredholm",
       "rotfeld_weyl_triangle_rational_cleared"
     ]
+  }
+}</code></pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="tab-panel" data-panel="t-causal">
+            <div class="grid-2">
+              <div class="code-block">
+                <div class="code-head"><span>MCP Request &middot; audit_quant_backtest_causality</span><button type="button" class="copy-btn">COPY</button></div>
+                <pre><code>{
+  "tool": "audit_quant_backtest_causality",
+  "arguments": {
+    "y": [100.0, 100.8, 99.4, ...],
+    "y_hat": [100.0, 100.1, 100.7, ...],
+    "lo": [97.8, 98.1, 98.5, ...],
+    "hi": [102.2, 102.1, 102.9, ...],
+    "alpha_point": 0.001,
+    "alpha_width": 0.01
+  }
+}</code></pre>
+              </div>
+              <div class="code-block">
+                <div class="code-head"><span>Deterministic Causality Gate Response</span><button type="button" class="copy-btn">COPY</button></div>
+                <pre><code>{
+  "status": "ok",
+  "result": {
+    "verdict": "PASS",
+    "certified_causal": true,
+    "check_3a_point_causality": {
+      "borovkov_gafurov_eprocess": {"rejected": false, "speedup_vs_fixed": 4.3},
+      "windowed_transient_eprocess": {"rejected": false}
+    },
+    "check_3b_raibman_width_leak": {
+      "width_leak_detected": false,
+      "theta_dispersion_ratio": 0.023,
+      "p_value": 0.412
+    }
+  },
+  "provenance": {
+    "guarantee_class": "G1 (Ville Anytime-Valid Supermartingale + Permutation Null)",
+    "output_sha256": "deterministic_payload_digest"
   }
 }</code></pre>
               </div>

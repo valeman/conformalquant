@@ -732,12 +732,12 @@
               <span class="badge badge-crimson">Track 01 &middot; Closed-Source</span>
               <span class="mono muted" style="font-size:0.74rem;">BASEL III TAIL RISK</span>
             </div>
-            <h3><code>RV-UCF v3</code> &mdash; Tail-Risk &amp; Regime Calibration Engine</h3>
+            <h3><code>RV-UCF v3.1</code> &mdash; Tail-Risk &amp; Regime Calibration Engine</h3>
             <p>
-              Strictly causal multi-asset Value-at-Risk, Expected Shortfall, and crisis-regime risk engine rooted in four
+              Strictly causal multi-asset Value-at-Risk, Expected Shortfall, and crisis-regime risk engine rooted in five
               foundational pillars of Soviet mathematical statistics: <strong>Boris Ryabko (1988)</strong>,
               <strong>Vladimir Vovk (1989)</strong>, <strong>A.&nbsp;Ye.&nbsp;Kraskovskii &amp; Ye.&nbsp;I.&nbsp;Teterina (1987)</strong>,
-              and <strong>A.&nbsp;V.&nbsp;Dobrovidov (1971)</strong>.
+              <strong>A.&nbsp;V.&nbsp;Dobrovidov (1971)</strong>, and <strong>A.&nbsp;N.&nbsp;Zavarin (Kiev, 1985)</strong>.
             </p>
             <div class="engine-metrics">
               <div class="engine-metric">
@@ -745,18 +745,18 @@
                 <span>Kupiec &amp; Christoffersen Basel&nbsp;III Green Zone (6 markets &times; 2 tails)</span>
               </div>
               <div class="engine-metric">
-                <strong>-5.99%</strong>
-                <span>2020 COVID drawdown (#1; -17.26% GFC, -15.23% 2022, net 10&nbsp;bps)</span>
+                <strong>-5.80%</strong>
+                <span>2020 COVID drawdown (#1; -17.26% GFC, -14.98% 2022, net 10&nbsp;bps)</span>
               </div>
               <div class="engine-metric">
                 <strong>3 / 3</strong>
-                <span>Portfolio Basel VaR (90/95/99%) &amp; #1 99% ES (<code>Z2 = +0.092</code>)</span>
+                <span>Portfolio Basel VaR (90/95/99%) &amp; #1 99% ES (<code>Z2 = +0.085</code>)</span>
               </div>
             </div>
             <ul class="engine-list">
-              <li><strong>20-Year Unmodified Raw Markets (<code>SPY, QQQ, VIX, BTC, EURUSD, GLD</code>):</strong> <code>12/12</code> Basel&nbsp;III Green Zone vs. <code>ACI</code> (<code>7/12</code>), <code>AgACI</code> (<code>4/12</code>), <code>HistSim</code> (<code>3/12</code>), <code>GARCH(1,1)-t</code> (<code>1/12</code> raw / <code>0/12</code> cleaned), and <code>Split-Conformal</code> (<code>0/12</code>).</li>
-              <li><strong>11-Asset Institutional Portfolio (<code>2008&ndash;2026</code>, <code>4,706</code> OOS days, net 10&nbsp;bps):</strong> Lowest max drawdown across all tested risk-parity baselines (<code>-17.26%</code> vs. <code>-22.64%</code> 20d RP &amp; <code>-22.92%</code> GARCH-<em>t</em> RP), Net Sharpe <code>+0.638</code>, Calmar <code>+0.234</code>.</li>
-              <li><strong>99% Expected Shortfall Calibration:</strong> <code>#1</code> Acerbi&ndash;Szekely <code>Z2 = +0.092</code> (<code>ES_ratio = 1.081</code>, McNeil&ndash;Frey <code>p = 0.051</code>) vs. <code>+0.582</code> for <code>GARCH(1,1)-t</code>.</li>
+              <li><strong>20-Year Unmodified Raw Markets (<code>SPY, QQQ, VIX, BTC, EURUSD, GLD</code>):</strong> <code>12/12</code> Basel&nbsp;III Green Zone vs. <code>ACI</code> (<code>7/12</code>), <code>AgACI</code> (<code>4/12</code>), <code>HistSim</code> (<code>3/12</code>), <code>GARCH(1,1)-t</code> (<code>1/12</code> raw / <code>0/12</code> cleaned), and <code>Split-Conformal</code> (<code>0/12</code>); improves Winkler over <code>v3</code> on <code>11/12</code> pairs.</li>
+              <li><strong>11-Asset Institutional Portfolio (<code>2008&ndash;2026</code>, <code>4,706</code> OOS days, net 10&nbsp;bps):</strong> Lowest max drawdown across all tested risk-parity baselines (<code>-17.26%</code> vs. <code>-22.64%</code> 20d RP &amp; <code>-22.92%</code> GARCH-<em>t</em> RP), Net Sharpe <code>+0.652</code>, lower drag (<code>33.5 bps/yr</code>), record variance QLIKE (<code>0.62204</code>).</li>
+              <li><strong>99% Expected Shortfall Calibration:</strong> <code>#1</code> Live Acerbi&ndash;Szekely <code>Z2 = +0.085</code> (vs. <code>+0.582</code> for <code>GARCH(1,1)-t</code>) with <code>3/3</code> portfolio Basel VaR green zone.</li>
             </ul>
             <div class="card-foot">
               <span class="muted">Blind on-premise PnL / VaR tape evaluation under mutual NDA</span>

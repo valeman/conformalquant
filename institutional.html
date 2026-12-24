@@ -120,15 +120,16 @@
               <span class="badge badge-crimson">Track 01 &middot; Closed-Source</span>
               <span class="mono muted" style="font-size:0.74rem;">BASEL III TAIL RISK</span>
             </div>
-            <h3><code>RV-UCF v3</code> &mdash; Tail-Risk &amp; Regime Engine</h3>
+            <h3><code>RV-UCF v3.1</code> &mdash; Tail-Risk &amp; Regime Engine</h3>
             <p>
               Strictly causal risk-calibration and multi-asset crisis-protection engine rooted in <strong>Ryabko (1988)</strong>,
-              <strong>Vovk (1989)</strong>, <strong>Kraskovskii &amp; Teterina (1987)</strong>, and <strong>Dobrovidov (1971)</strong>.
+              <strong>Vovk (1989)</strong>, <strong>Kraskovskii &amp; Teterina (1987)</strong>, <strong>Dobrovidov (1971)</strong>,
+              and <strong>Zavarin (Kiev, 1985)</strong>.
               Evaluated over 20 years of real market data with zero lookahead and 10&nbsp;bps round-trip costs.
             </p>
             <ul class="engine-list">
-              <li><strong>12/12 Kupiec &amp; 12/12 Christoffersen</strong> Basel&nbsp;III Green Zone across <code>SPY, QQQ, VIX, BTC, EURUSD, GLD</code> (vs. <code>GARCH(1,1)-t</code> <code>1/12</code> raw / <code>0/12</code> cleaned, <code>ACI</code> <code>7/12</code>).</li>
-              <li><strong>11-Asset Portfolio (2008&ndash;2026):</strong> <code>-5.99%</code> COVID DD, <code>-17.26%</code> GFC/Max DD, <code>-15.23%</code> 2022 DD; <code>3/3</code> portfolio Basel VaR &amp; <code>#1</code> 99% ES (<code>Z2 = +0.092</code>).</li>
+              <li><strong>12/12 Kupiec &amp; 12/12 Christoffersen</strong> Basel&nbsp;III Green Zone across <code>SPY, QQQ, VIX, BTC, EURUSD, GLD</code> (vs. <code>GARCH(1,1)-t</code> <code>1/12</code> raw / <code>0/12</code> cleaned, <code>ACI</code> <code>7/12</code>; beats <code>v3</code> Winkler on <code>11/12</code> pairs).</li>
+              <li><strong>11-Asset Portfolio (2008&ndash;2026):</strong> Net Sharpe <code>+0.652</code>, <code>-5.80%</code> COVID DD, <code>-17.26%</code> GFC/Max DD, <code>-14.98%</code> 2022 DD; <code>3/3</code> portfolio Basel VaR &amp; <code>#1</code> Live 99% ES (<code>Z2 = +0.085</code>).</li>
             </ul>
             <div class="card-foot">
               <span class="muted">Zero source/formulas disclosed publicly</span>

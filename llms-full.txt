@@ -84,10 +84,10 @@ SECTION 3: VERIFIED BENCHMARKS & MACHINE-CHECKED LEAN 4.35.0 THEOREMS
 SECTION 3B: PROPRIETARY CLOSED-SOURCE ENGINES (ON-PREMISE NDA EVALUATION ONLY)
 ================================================================================
 Public disclosure is limited strictly to headline out-of-sample benchmarks and historical mathematical lineage (no source code, formulas, or parameters published):
-1. Track 1 — RV-UCF v3 (Tail-Risk & Regime Calibration Engine):
-   - Historical lineage: Boris Ryabko (1988), Vladimir Vovk (1989), A. Ye. Kraskovskii & Ye. I. Teterina (1987), A. V. Dobrovidov (1971).
-   - 20-year unmodified raw markets (SPY, QQQ, VIX, BTC, EURUSD, GLD): 12/12 Kupiec & 12/12 Christoffersen Basel III Green Zone vs GARCH(1,1)-t (1/12 raw / 0/12 cleaned), ACI (7/12), AgACI (4/12), HistSim (3/12), Split-Conformal (0/12).
-   - 11-asset institutional portfolio (2008-2026, 4,706 OOS days, net 10 bps): -5.99% COVID DD (#1), -17.26% GFC/Max DD, -15.23% 2022 DD; 3/3 portfolio Basel VaR (90/95/99%) & #1 99% Expected Shortfall (Acerbi-Szekely Z2 = +0.092, ES_ratio = 1.081).
+1. Track 1 — RV-UCF v3.1 (Tail-Risk & Regime Calibration Engine):
+   - Historical lineage: Boris Ryabko (1988), Vladimir Vovk (1989), A. Ye. Kraskovskii & Ye. I. Teterina (1987), A. V. Dobrovidov (1971), A. N. Zavarin (Kiev, 1985).
+   - 20-year unmodified raw markets (SPY, QQQ, VIX, BTC, EURUSD, GLD): 12/12 Kupiec & 12/12 Christoffersen Basel III Green Zone vs GARCH(1,1)-t (1/12 raw / 0/12 cleaned), ACI (7/12), AgACI (4/12), HistSim (3/12), Split-Conformal (0/12); improves Winkler over v3 on 11/12 pairs.
+   - 11-asset institutional portfolio (2008-2026, 4,706 OOS days, net 10 bps): Net Sharpe +0.652, -5.80% COVID DD (#1), -17.26% GFC/Max DD, -14.98% 2022 DD, record QLIKE 0.62204, 33.5 bps/yr drag; 3/3 portfolio Basel VaR (90/95/99%) & #1 Live 99% Expected Shortfall (Acerbi-Szekely Z2 = +0.085).
 2. Track 2 — SZ-D2 / SZ-D2+ (Sub-Millisecond Algebraic Multi-LLM Router):
    - Historical lineage: Yu. I. Zhuravlev (1976-1983), V. A. Glotov (1976).
    - Validated via 10-fold OOF CV across 202,977 authentic real multi-LLM evaluations (zero synthetic LLM outputs):

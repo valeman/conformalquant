@@ -33,7 +33,7 @@ Every result separates mathematical guarantee (G1-G5 taxonomy), empirical calibr
    - Theorem proving volatility-normalized conformal predictive systems collapse residual information gap I(Z;X)=0 and strictly improve proper scores via Brocker-Gneiting reliability reduction.
 
 ## Proprietary Closed-Source Engines (On-Premise NDA Evaluation Only — Headline Benchmarks)
-1. **Track 1 — `RV-UCF v3` (Tail-Risk & Regime Calibration Engine):** Rooted in Ryabko (1988), Vovk (1989), A. Ye. Kraskovskii & Ye. I. Teterina (1987), and A. V. Dobrovidov (1971). 12/12 Kupiec & 12/12 Christoffersen Basel III Green Zone across SPY, QQQ, VIX, BTC, EURUSD, GLD (vs GARCH(1,1)-t 1/12 raw / 0/12 cleaned); 11-asset portfolio (2008-2026, net 10 bps) -5.99% COVID DD, -17.26% GFC/Max DD, -15.23% 2022 DD; 3/3 portfolio Basel VaR & #1 99% Expected Shortfall (Z2 = +0.092).
+1. **Track 1 — `RV-UCF v3.1` (Tail-Risk & Regime Calibration Engine):** Rooted in Ryabko (1988), Vovk (1989), A. Ye. Kraskovskii & Ye. I. Teterina (1987), A. V. Dobrovidov (1971), and A. N. Zavarin (Kiev, 1985). 12/12 Kupiec & 12/12 Christoffersen Basel III Green Zone across SPY, QQQ, VIX, BTC, EURUSD, GLD (vs GARCH(1,1)-t 1/12 raw / 0/12 cleaned; beats v3 Winkler on 11/12 pairs); 11-asset portfolio (2008-2026, net 10 bps) Net Sharpe +0.652, -5.80% COVID DD, -17.26% GFC/Max DD, -14.98% 2022 DD, record QLIKE 0.62204; 3/3 portfolio Basel VaR & #1 Live 99% Expected Shortfall (Z2 = +0.085).
 2. **Track 2 — `SZ-D2 / SZ-D2+` (Sub-Millisecond Algebraic Multi-LLM Router):** Rooted in Yu. I. Zhuravlev (1976-1983) and V. A. Glotov (1976). Evaluated via 10-fold OOF CV across 202,977 authentic real multi-LLM evaluations: 2025-2026 Ultra-Frontier (12,568 queries, 12 LLMs: GPT-5, Claude Sonnet 4, Gemini 2.5 Pro, DeepSeek-R1) saves 74.1%-75.2% @ 100% Frontier ($889k-$902k/yr on $1.2M/yr) and 91.6% @ 95% Frontier with +3.19 pp peak accuracy at 0.0015 ms/q (81x faster than HistGB); Enterprise/Financial SPROUT-o3mini (43,288 queries, 14 LLMs) #1 overall AUACC 0.8891 saving 50.0% @ 100% o3-mini and 84.7% @ 95%; RouterBench (72,980 queries) #1 0-shot (0.7638, 45.4% saved @ 100% GPT-4) & 5-shot (0.7850) AUACC, +10.25 pp above GPT-4 under 65% simultaneous 4-model corruption.
 - Direct Private NDA Inquiry: https://conformalquant.com/#nda-inquiry or https://conformalquant.com/institutional#nda-inquiry (also https://valeriy.ai).
 
@@ -47,6 +47,6 @@ Every result separates mathematical guarantee (G1-G5 taxonomy), empirical calibr
 - https://conformalquant.com/guides/lean4-formal-verification-quant-model-risk — Lean 4 Formal Verification for Quant Model Risk Governance (SR 11-7 / SS1/23)
 - https://conformalquant.com/research — Research Tear-Sheets, Monograph & 1-Page Executive Brief PDF
 - https://conformalquant.com/lean4-proofs — Lean 4.35.0 Machine-Checked Theorem Registry
-- https://conformalquant.com/mcp-and-sdk — Deterministic Quant MCP Server & Pure-NumPy Python SDK
+- https://conformalquant.com/mcp-and-sdk — Deterministic Quant MCP Server (6 tools incl. audit_quant_backtest_causality) & Pure-NumPy Python SDK
 - https://conformalquant.com/institutional — Institutional Advisory, Desk Integration & Workshops
 - https://conformalquant.com/assets/institutional_brief_rotfeld_ermoliev.pdf — 1-Page Institutional Brief (PDF)
