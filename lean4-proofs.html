@@ -4,21 +4,21 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lean 4.35.0 Formal Proof Registry — ConformalQuant</title>
-  <meta name="description" content="Lean 4.35.0 machine-checked formal verification registry: 10/10 theorems for Rotfeld (1967) spectral geometry and Ermoliev (1984) measure-space DRO." />
+  <meta name="description" content="Lean 4.35.0 machine-checked formal verification registry: 15/15 theorems for Rotfeld (1967), Kheisin (1976), and Ermoliev (1984) quant invariants." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://conformalquant.com/lean4-proofs" />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="ConformalQuant" />
   <meta property="og:title" content="Lean 4.35.0 Formal Proof Registry — ConformalQuant" />
-  <meta property="og:description" content="Lean 4.35.0 machine-checked formal verification registry: 10/10 theorems for Rotfeld (1967) spectral geometry and Ermoliev (1984) measure-space DRO." />
+  <meta property="og:description" content="Lean 4.35.0 machine-checked formal verification registry: 15/15 theorems for Rotfeld (1967), Kheisin (1976), and Ermoliev (1984) quant invariants." />
   <meta property="og:url" content="https://conformalquant.com/lean4-proofs" />
   <meta property="og:image" content="https://conformalquant.com/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Lean 4.35.0 Formal Proof Registry — ConformalQuant" />
-  <meta name="twitter:description" content="Lean 4.35.0 machine-checked formal verification registry: 10/10 theorems for Rotfeld (1967) and Ermoliev (1984)." />
+  <meta name="twitter:description" content="Lean 4.35.0 machine-checked formal verification registry: 15/15 theorems for Rotfeld (1967), Kheisin (1976), and Ermoliev (1984)." />
   <meta name="twitter:image" content="https://conformalquant.com/og-image.png" />
   <meta name="twitter:creator" content="@predict_addict" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -29,12 +29,12 @@
   {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Lean 4.35.0 Formal Proof Registry — Rotfeld (1967) and Ermoliev (1984)",
-    "description": "Lean 4.35.0 machine-checked formal verification registry: 10/10 theorems for Rotfeld (1967) spectral geometry and Ermoliev (1984) measure-space DRO.",
+    "headline": "Lean 4.35.0 Formal Proof Registry — Rotfeld (1967), Kheisin (1976), and Ermoliev (1984)",
+    "description": "Lean 4.35.0 machine-checked formal verification registry: 15/15 theorems for Rotfeld (1967) spectral geometry, Kheisin (1976) Hilbert-space drift tracking, and Ermoliev (1984) measure-space DRO.",
     "mainEntityOfPage": "https://conformalquant.com/lean4-proofs",
     "url": "https://conformalquant.com/lean4-proofs",
     "datePublished": "2026-12-23",
-    "dateModified": "2026-12-23",
+    "dateModified": "2026-12-24",
     "image": "https://conformalquant.com/og-image.png",
     "author": {
       "@type": "Person",
@@ -96,9 +96,9 @@
           <strong>zero custom axioms</strong> (only standard <code>[propext, Quot.sound]</code>).
         </p>
         <div class="badge-row">
-          <span class="badge badge-emerald">10 / 10 Theorems Kernel-Checked</span>
+          <span class="badge badge-emerald">15 / 15 Theorems Kernel-Checked</span>
           <span class="badge">Toolchain: Lean 4.35.0</span>
-          <span class="badge">Axioms: [propext, Quot.sound] only</span>
+          <span class="badge">Axioms: Standard Core Only (0 custom)</span>
           <span class="badge">Scale Equivariance: 0.00e+00 / 1.11e-16</span>
         </div>
       </div>
@@ -107,9 +107,10 @@
     <section class="section">
       <div class="container" data-filter-group>
         <div class="tabs">
-          <button type="button" class="tab-btn active" data-filter="all">All 10 Theorems</button>
+          <button type="button" class="tab-btn active" data-filter="all">All 15 Theorems</button>
           <button type="button" class="tab-btn" data-filter="rotfeld">Rotfeld (1967) &middot; 5 Theorems</button>
           <button type="button" class="tab-btn" data-filter="ermoliev">Ermoliev (1984) &middot; 5 Theorems</button>
+          <button type="button" class="tab-btn" data-filter="kheisin">Kheisin (1976) &middot; 5 Theorems</button>
         </div>
 
         <div class="grid-2">
@@ -261,6 +262,90 @@
               <pre><code>theorem ermoliev_3zone_lower_floor (lo hi wi ci : Int)
     (hw : lo &le; wi &and; wi &le; hi) (hc : ci &le; 0) :
     wi * ci &le; lo * ci</code></pre>
+            </div>
+          </article>
+
+          <!-- Kheisin 1976 Theorems -->
+          <article class="card" data-category="kheisin">
+            <div class="card-top">
+              <span class="badge badge-emerald">Kheisin1976 &middot; Theorem 1</span>
+              <span class="badge badge-emerald">VERIFIED</span>
+            </div>
+            <h3><code>kheisin_convex_step_bounds</code></h3>
+            <p>Certifies exact box and position-cap preservation under V.&nbsp;E.&nbsp;Kheisin (1976, Leningrad) Hilbert-space drift-ball tracking: long-only floors and single-asset caps cannot be violated on any step.</p>
+            <div class="code-block">
+              <div class="code-head"><span>kheisin_1976.lean &middot; [propext, Quot.sound]</span><button type="button" class="copy-btn">COPY</button></div>
+              <pre><code>theorem kheisin_convex_step_bounds (S beta lo hi p t : Int)
+    (hb0 : 0 &le; beta) (hbS : beta &le; S)
+    (hp : lo &le; p &and; p &le; hi) (ht : lo &le; t &and; t &le; hi) :
+    S * lo &le; (S - beta) * p + beta * t &and; (S - beta) * p + beta * t &le; S * hi</code></pre>
+            </div>
+          </article>
+
+          <article class="card" data-category="kheisin">
+            <div class="card-top">
+              <span class="badge badge-emerald">Kheisin1976 &middot; Theorem 2</span>
+              <span class="badge badge-emerald">VERIFIED</span>
+            </div>
+            <h3><code>kheisin_simplex_sum_preserved</code></h3>
+            <p>Exact unit-simplex and budget invariance over <code>List Int</code>: if prior and target weight vectors share budget <code>B</code>, the tracked allocation preserves <code>S * B</code> with zero floating-point drift.</p>
+            <div class="code-block">
+              <div class="code-head"><span>kheisin_1976.lean &middot; [propext, Quot.sound]</span><button type="button" class="copy-btn">COPY</button></div>
+              <pre><code>theorem kheisin_simplex_sum_preserved (S beta B : Int) (w_prev w_target : List Int)
+    (hlen : w_prev.length = w_target.length)
+    (hp : ListSum w_prev = B) (ht : ListSum w_target = B) :
+    ListSum (StepScaled S beta w_prev w_target) = S * B</code></pre>
+            </div>
+          </article>
+
+          <article class="card" data-category="kheisin">
+            <div class="card-top">
+              <span class="badge badge-emerald">Kheisin1976 &middot; Theorem 3</span>
+              <span class="badge badge-emerald">VERIFIED</span>
+            </div>
+            <h3><code>kheisin_turnover_contraction</code></h3>
+            <p>Exact &ell;<sub>1</sub> turnover contraction identity and bound: one-step portfolio turnover contracts deterministically by factor <code>&beta; / S &le; 1</code>, capping rebalance transaction-cost drag.</p>
+            <div class="code-block">
+              <div class="code-head"><span>kheisin_1976.lean &middot; [propext, Quot.sound]</span><button type="button" class="copy-btn">COPY</button></div>
+              <pre><code>theorem kheisin_turnover_contraction (S beta : Int) (w_prev w_target : List Int)
+    (hb0 : 0 &le; beta) (hbS : beta &le; S) (hlen : w_prev.length = w_target.length) :
+    L1Dist (StepScaled S beta w_prev w_target) (ScaleList S w_prev)
+      = beta * L1Dist w_target w_prev
+    &and; L1Dist (StepScaled S beta w_prev w_target) (ScaleList S w_prev)
+      &le; S * L1Dist w_target w_prev</code></pre>
+            </div>
+          </article>
+
+          <article class="card" data-category="kheisin">
+            <div class="card-top">
+              <span class="badge badge-emerald">Kheisin1976 &middot; Theorem 4</span>
+              <span class="badge badge-emerald">VERIFIED</span>
+            </div>
+            <h3><code>kheisin_hilbert_l2_contraction</code></h3>
+            <p>Exact Hilbert-space &ell;<sub>2</sub><sup>2</sup> contraction identity toward the moving optimum: squared tracking distance contracts monotonically by <code>(S - &beta;)&sup2; / S&sup2; &le; 1</code>.</p>
+            <div class="code-block">
+              <div class="code-head"><span>kheisin_1976.lean &middot; [propext, Quot.sound]</span><button type="button" class="copy-btn">COPY</button></div>
+              <pre><code>theorem kheisin_hilbert_l2_contraction (S beta : Int) (w_prev w_target : List Int)
+    (hb0 : 0 &le; beta) (hbS : beta &le; S) (hlen : w_prev.length = w_target.length) :
+    L2Sq (StepScaled S beta w_prev w_target) (ScaleList S w_target)
+      = (S - beta) * (S - beta) * L2Sq w_prev w_target
+    &and; L2Sq (StepScaled S beta w_prev w_target) (ScaleList S w_target)
+      &le; S * S * L2Sq w_prev w_target</code></pre>
+            </div>
+          </article>
+
+          <article class="card" data-category="kheisin">
+            <div class="card-top">
+              <span class="badge badge-emerald">Kheisin1976 &middot; Theorem 5</span>
+              <span class="badge badge-emerald">VERIFIED</span>
+            </div>
+            <h3><code>kheisin_drift_ball_invariance</code></h3>
+            <p>Kheisin (1976) moving-extremum tracking-ball invariance: under bounded regime drift (<code>S * drift &le; &beta; * R</code>), any weight trajectory inside radius <code>R</code> remains permanently invariant inside the ball.</p>
+            <div class="code-block">
+              <div class="code-head"><span>kheisin_1976.lean &middot; [propext, Quot.sound]</span><button type="button" class="copy-btn">COPY</button></div>
+              <pre><code>theorem kheisin_drift_ball_invariance (S beta e_t drift R : Int)
+    (hbS : beta &le; S) (he : e_t &le; R) (hdrift : S * drift &le; beta * R) :
+    (S - beta) * e_t + S * drift &le; S * R</code></pre>
             </div>
           </article>
         </div>

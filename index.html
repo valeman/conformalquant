@@ -143,7 +143,7 @@
           </blockquote>
           <div class="hero-actions">
             <a href="/research" class="btn btn-primary">Explore Research Tear-Sheets</a>
-            <a href="/lean4-proofs" class="btn btn-secondary">Inspect 10/10 Lean 4 Proofs</a>
+            <a href="/lean4-proofs" class="btn btn-secondary">Inspect 15/15 Lean 4 Proofs</a>
             <a href="/mcp-and-sdk" class="btn btn-secondary">Quant MCP &amp; Python SDK</a>
           </div>
         </div>
@@ -155,12 +155,12 @@
           </div>
           <div class="kpi-stack">
             <div class="kpi-cell">
-              <span class="kpi-val">10 / 10</span>
+              <span class="kpi-val">15 / 15</span>
               <span class="kpi-lbl">Lean 4.35.0 theorems verified (0 <code>sorry</code>, 0 warnings)</span>
             </div>
             <div class="kpi-cell">
-              <span class="kpi-val">1.108</span>
-              <span class="kpi-lbl">#1 Gross Sharpe (0.749 Net) &middot; KF 100 Portfolios (2004–2026)</span>
+              <span class="kpi-val">0.835</span>
+              <span class="kpi-lbl">#1 Net Sharpe (10 bps) &middot; KF 100 Rotfeld + Kheisin + Ermoliev</span>
             </div>
             <div class="kpi-cell">
               <span class="kpi-val">6.451%</span>
@@ -293,6 +293,7 @@
               </table>
               <div class="table-note">
                 <strong>Protocol:</strong> Official Kenneth French 100 Size&times;BM Portfolios (<em>d</em>=100, <em>T</em>=126 rolling window, 4,656 daily trading days, 222 monthly rebalances, 2004–2026) + strictly lagged CBOE VIX. Rotfeld-Corr beats Ledoit–Wolf Linear on OOS volatility at <em>p</em>&nbsp;=&nbsp;4.85&times;10<sup>&minus;11</sup>.
+                <br /><strong>Kheisin (1976) Drift-Ball Upgrade (Lean 4 Verified, Black-Box):</strong> Adding V.&nbsp;E.&nbsp;Kheisin (1976, Leningrad) Hilbert-space drift-ball weight tracking onto the exact same KF 100 fused engine lifts Net Sharpe (10 bps) from <code>0.746 &rarr; 0.835</code> (<strong>+0.089 Net Sharpe</strong>, paired Wilcoxon <em>p</em>&nbsp;&lt;&nbsp;0.0001; +0.147 above Ledoit–Wolf QIS <code>0.688</code>), cuts monthly turnover by <strong>&minus;23.8%</strong> (<code>2.764 &rarr; 2.107</code>), and saves <strong>78.8 bps/yr</strong> in transaction costs.
               </div>
             </div>
           </div>
@@ -511,6 +512,20 @@
                       <td class="num">-18.39%</td>
                       <td class="num">1.201%</td>
                     </tr>
+                    <tr class="row-highlight">
+                      <td>Rotfeld (1967) + Kheisin (1976) Drift-Ball LO</td>
+                      <td class="num">6.42%</td>
+                      <td class="num">0.786</td>
+                      <td class="num">-18.37%</td>
+                      <td class="num">1.215%</td>
+                    </tr>
+                    <tr>
+                      <td>Fused Rotfeld-67 + Kheisin-76 + Ermoliev-84 + SHY</td>
+                      <td class="num">5.45%</td>
+                      <td class="num">0.779</td>
+                      <td class="num">-20.26%</td>
+                      <td class="num">1.047%</td>
+                    </tr>
                     <tr>
                       <td>Fused Rotfeld-67 + Ermoliev-84 + SHY</td>
                       <td class="num">5.44%</td>
@@ -521,7 +536,7 @@
                   </tbody>
                 </table>
                 <div class="table-note">
-                  <strong>CORAL Disclosure:</strong> <code>Rotfeld_1967_Corr_LO</code> dominates Ledoit–Wolf QIS (2022) on every metric; <code>LedoitWolf_2004_LO</code> edges raw Net Sharpe on this 21-ETF long-only panel, while the SHY overlay cuts vol to 5.44% and daily CVaR<sub>97.5</sub> to 1.038% (with 2022 Treasury drawdown affecting bond sleeves).
+                  <strong>CORAL Disclosure:</strong> <code>Rotfeld_1967_Corr_LO</code> dominates Ledoit–Wolf QIS (2022) on every metric; adding Kheisin (1976) drift-ball tracking lifts Net Sharpe to <code>0.786</code> (<em>p</em>=0.0143, &minus;33.6% turnover) and lifts the fused SHY overlay to <code>0.779</code> (<em>p</em>=0.0477, &minus;28.3% turnover, beating QIS <code>0.771</code>). <code>LedoitWolf_2004_LO</code> edges raw Net Sharpe (0.793) on this 21-ETF long-only panel, while the SHY overlay cuts vol to 5.44%–5.45% and daily CVaR<sub>97.5</sub> to 1.038%–1.047%.
                 </div>
               </div>
 

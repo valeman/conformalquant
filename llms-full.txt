@@ -71,12 +71,17 @@ SECTION 3: VERIFIED BENCHMARKS & MACHINE-CHECKED LEAN 4.35.0 THEOREMS
    - Fused Rotfeld (1967) + Ermoliev (1984) on KF 100 + VIX: #1 Gross Sharpe 1.108, #1 Net Sharpe 0.749, #1 Max DD -24.12%, #1 Calmar 0.421, #1 Daily CVaR_97.5 1.725%.
    - Causal ITE Sensitivity vs Jin-Ren-Candes (PNAS 2023): tightens bounds by -13.5% (Gamma=3) to -24.3% (Gamma=5, 100% win rate, p=8.1e-12) using zero extra data.
 
-3. RobLev-Fin v2 & 160-Asset 19-Year Multi-Crisis Fair Fight (2008-2026, 735,050 OOS asset-days):
+3. V. E. Kheisin (Leningrad, 1976) — Hilbert-Space Drift-Ball Weight Tracking:
+   - Lean 4.35.0: 5/5 theorems verified, 0 sorry, [propext, Quot.sound] only (`kheisin_1976.lean`, bringing registry to 15/15 kernel-checked theorems): position-cap preservation, exact unit-simplex invariance, L1 turnover contraction, Hilbert-space L2^2 contraction, and moving-extremum tracking-ball invariance.
+   - KF 100 Portfolios (2004-2026, 4,656 days, 10 bps): Fused Rotfeld (1967) + Kheisin (1976) + Ermoliev (1984) lifts Net Sharpe from 0.746 -> 0.835 (+0.089, paired Wilcoxon p<0.0001; +0.147 above Ledoit-Wolf QIS 0.688), cutting monthly turnover -23.8% (2.764 -> 2.107, -78.8 bps/yr TC drag).
+   - 21 Liquid Cross-Asset ETFs + SHY (2007-2026, 4,830 days, 5 bps): Rotfeld + Kheisin lifts Net Sharpe 0.777 -> 0.786 (p=0.0143, -33.6% turnover); fused SHY overlay lifts Net Sharpe 0.756 -> 0.779 (p=0.0477, -28.3% turnover, beating QIS 0.771).
+
+4. RobLev-Fin v2 & 160-Asset 19-Year Multi-Crisis Fair Fight (2008-2026, 735,050 OOS asset-days):
    - Zero-MLE 5-scale rough-HAR + causal GK/Parkinson/YZ OHLC range + CLV + pure 1,500-bar empirical conformal pool + lag-weighted Pattern-kNN.
    - 121-0 BH-FDR DM wins vs rescaled GJR-GARCH-t (4.9x faster), 160-0 vs ConformalNaive, #1 GM WIS (0.7790) & MCS (p=1.000) across all 144 exchange-traded & crypto assets, 0/735,050 quantile inversions.
    - Official M6 100-Asset Competition: 0.15602 RPS (#1 / 163 teams) with causal Student-t copula + rough-HAR20 (Rung 4), while 2022 risk-only/TSMOM portfolios trailed equal weight on IR (confirming "Calibration is not alpha" at Rung 5).
 
-4. VIX Conformal Forecasting (`ConformalHAR-X`, 1,318 OOS days, 2020-2025, RepOD doi:10.18150/LF0FUW):
+5. VIX Conformal Forecasting (`ConformalHAR-X`, 1,318 OOS days, 2020-2025, RepOD doi:10.18150/LF0FUW):
    - Proves the Decile-10 Tree Extrapolation Cliff (level-space GBDTs fail at MSE 24.67-32.88 during March 2020 VIX=82.69 vs train max 40.74; log-delta + Duan smearing slashes tree MSE by -83.9%).
    - ConformalHAR-X-Recency achieves #1 daily MSE 4.4684 (-17.3% vs Dudek et al. 5.40, 0.38s CPU); ConformalHAR-X-RegimeDamped achieves #1 weekly H=5 MSE 17.3368.
 

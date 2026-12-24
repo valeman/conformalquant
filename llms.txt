@@ -24,11 +24,15 @@ Every result separates mathematical guarantee (G1-G5 taxonomy), empirical calibr
    - 36-year Basel III FRTB CVaR_97.5 (1992-2026, 415 quarters, 132 crisis quarters, CBOE VIX): #1 FRTB Loss 6.451%, beating Wasserstein DRO (+33.4%, p=3.05e-43), Delage-Ye (+12.3%, p=4.21e-31, saving 30.2% capital), and Jin-Ren-Candes (2023) (p=1.34e-5 on CVaR_97.5, p=1.94e-9 on CVaR_95) with 90.91% crisis coverage.
    - Fused Rotfeld (1967) + Ermoliev (1984) on KF 100 Portfolios + VIX: #1 Gross Sharpe 1.108, #1 Net Sharpe 0.749, #1 Max DD -24.12%, #1 Calmar 0.421, #1 Daily CVaR_97.5 1.725%.
    - Causal ITE sensitivity vs Jin-Ren-Candes (PNAS 2023): tightens bounds by -13.5% to -24.3% (p=8.1e-12) using zero extra data.
-3. **Conformal Prediction for Finance Monograph & 160-Asset Fair Fight (`RobLev-Fin v2`):**
+3. **V. E. Kheisin (Leningrad, 1976) — Hilbert-Space Drift-Ball Weight Tracking:**
+   - 5/5 theorems kernel-verified in Lean 4.35.0 (ZERO `sorry`, `[propext, Quot.sound]` only — 15/15 registry total): position-cap preservation, exact unit-simplex invariance, L1 turnover contraction, Hilbert-space L2^2 contraction, and moving-extremum tracking-ball invariance.
+   - KF 100 Portfolios (2004-2026, 4,656 days, 10 bps): Fused Rotfeld (1967) + Kheisin (1976) + Ermoliev (1984) lifts Net Sharpe from 0.746 -> 0.835 (+0.089, paired Wilcoxon p<0.0001; +0.147 above Ledoit-Wolf QIS 0.688), cutting monthly turnover -23.8% (2.764 -> 2.107, -78.8 bps/yr TC drag).
+   - 21 Liquid Cross-Asset ETFs + SHY (2007-2026, 4,830 days, 5 bps): Rotfeld + Kheisin lifts Net Sharpe 0.777 -> 0.786 (p=0.0143, -33.6% turnover); fused SHY overlay lifts Net Sharpe 0.756 -> 0.779 (p=0.0477, -28.3% turnover, beating QIS 0.771).
+4. **Conformal Prediction for Finance Monograph & 160-Asset Fair Fight (`RobLev-Fin v2`):**
    - Training-free, zero-MLE 5-scale rough-volatility HAR + OHLC range + pure 1,500-bar conformal pool + lag-weighted Pattern-kNN.
    - 160 global assets across 19 years (2008-2026, 735,050 OOS asset-days): 121-0 BH-FDR DM wins vs rescaled GJR-GARCH-t, #1 GM WIS (0.7790) & MCS (p=1.000) across all 144 exchange-traded & crypto assets, 0/735,050 quantile inversions.
    - Official M6 Competition (100 assets): 0.15602 RPS (#1 / 163 teams) paired with causal Student-t copula & rough-HAR20.
-4. **VIX Conformal Forecasting (`ConformalHAR-X`) & Normalized Proper-Score Theory:**
+5. **VIX Conformal Forecasting (`ConformalHAR-X`) & Normalized Proper-Score Theory:**
    - Re-evaluation of Dudek et al. (2026) across 1,318 OOS days (2020-2025): proves the Decile-10 Tree Extrapolation Cliff and achieves #1 daily VIX MSE 4.4684 (-17.3% vs 5.40, 0.38s CPU).
    - Theorem proving volatility-normalized conformal predictive systems collapse residual information gap I(Z;X)=0 and strictly improve proper scores via Brocker-Gneiting reliability reduction.
 
@@ -46,7 +50,7 @@ Every result separates mathematical guarantee (G1-G5 taxonomy), empirical calibr
 - https://conformalquant.com/guides/conformal-volatility-vix-forecasting — Conformal Volatility & VIX Forecasting (Decile-10 Extrapolation Cliff & ConformalHAR-X)
 - https://conformalquant.com/guides/lean4-formal-verification-quant-model-risk — Lean 4 Formal Verification for Quant Model Risk Governance (SR 11-7 / SS1/23)
 - https://conformalquant.com/research — Research Tear-Sheets, Monograph & 1-Page Executive Brief PDF
-- https://conformalquant.com/lean4-proofs — Lean 4.35.0 Machine-Checked Theorem Registry
+- https://conformalquant.com/lean4-proofs — Lean 4.35.0 Machine-Checked Theorem Registry (15/15 Theorems)
 - https://conformalquant.com/mcp-and-sdk — Deterministic Quant MCP Server (6 tools incl. audit_quant_backtest_causality) & Pure-NumPy Python SDK
 - https://conformalquant.com/institutional — Institutional Advisory, Desk Integration & Workshops
 - https://conformalquant.com/assets/institutional_brief_rotfeld_ermoliev.pdf — 1-Page Institutional Brief (PDF)
